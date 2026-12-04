@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "n_pairs": 1467029,
+  "n_same_af": 109012,
+  "unused_firm_year": {
+    "证券代码": "002023",
+    "时间": 2021,
+    "ExpertiseIndustryCode": "C43"
+  }
+}

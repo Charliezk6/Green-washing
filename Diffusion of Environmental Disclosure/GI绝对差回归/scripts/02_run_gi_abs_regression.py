@@ -5,8 +5,6 @@
 
     AbsGI 对 SameAF
     AbsGI 对 SameAF、14 个控制变量的最小值和绝对差、8 个扩散通道
-
-脚本自上而下执行。数据核对没有通过时不估计。
 """
 
 import json

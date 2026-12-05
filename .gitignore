@@ -227,3 +227,4 @@ appendix/
 
 # LLM intermediate artifacts (~1 million files); scripts are force-added
 Y_variable_reproduction/LLM_classification/
+.cursor

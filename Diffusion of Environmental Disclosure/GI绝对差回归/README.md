@@ -19,11 +19,18 @@
 
 8 个竞争性扩散通道（0/1 变量）：SameProvince、SameCity、SameOfficeZip4、SameGroup、SameBlockholder、BoardInterlock、BothInquired、SupplyChainLink（剔除了与 BoardInterlock 高度重合的 SameIndepDir）。扩散通道的details详见 `Diffusion of Environmental Disclosure\X variable\correlation\Readme.md`
 
-- **估计方法**：
-  - 在完全相同的 `1,467,029` 对最终样本上估计两条回归规格：
-    1. **只有自变量**：`AbsGI ~ SameAF + 行业 FE + 年度 FE`
-    2. **全部控制变量**：`AbsGI ~ SameAF + 28 个控制变量 + 8 个扩散通道 + 行业 FE + 年度 FE`
-  - 行业与年度固定效应用双向去均值；标准误采用 Cameron–Gelbach–Miller 方法按 `证券代码_i`（4,554 个聚类）和 `证券代码_j`（4,556 个聚类）做**双向聚类**，运行过程无方差回退。
+- **估计方法与回归方程**：
+  - 在完全相同的 `1,467,029` 对最终样本上估计两条回归规格（配对 $(i, j)$ 属于行业 $k$、年度 $t$，且满足证券代码 $i < j$）：
+    1. **规格（1）只有自变量**：
+
+       $$\text{AbsGI}_{i,j,t} = \beta_1 \text{SameAF}_{i,j,t} + \mu_k + \lambda_t + \varepsilon_{i,j,t}$$
+
+    2. **规格（2）全部控制变量**：
+
+       $$\text{AbsGI}_{i,j,t} = \beta_1 \text{SameAF}_{i,j,t} + \sum_{m=1}^{14} \left( \gamma_{m} \min(X^{(m)}_{i,t}, X^{(m)}_{j,t}) + \delta_{m} \left|X^{(m)}_{i,t} - X^{(m)}_{j,t}\right| \right) + \sum_{c=1}^{8} \theta_c \text{Channel}^{(c)}_{i,j,t} + \mu_k + \lambda_t + \varepsilon_{i,j,t}$$
+
+       其中，$\text{AbsGI}_{i,j,t} = |\text{GI}_{i,t} - \text{GI}_{j,t}|$；$X^{(m)}$ 为上述 14 个公司特征控制变量（对应 28 个配对控制项）；$\text{Channel}^{(c)}_{i,j,t}$ 为上述 8 个竞争性扩散通道虚拟变量；$\mu_k$ 和 $\lambda_t$ 分别为行业固定效应和年度固定效应；$\varepsilon_{i,j,t}$ 为随机扰动项。
+  - 行业与年度固定效应用双向去均值吸收；标准误采用 Cameron–Gelbach–Miller 方法按 `证券代码_i`（4,554 个聚类）和 `证券代码_j`（4,556 个聚类）做**双向聚类**，运行过程无方差回退。
 
 ---
 

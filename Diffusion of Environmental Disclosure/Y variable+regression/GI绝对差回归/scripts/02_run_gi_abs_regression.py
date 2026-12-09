@@ -19,7 +19,7 @@ from scipy.stats import norm
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_PATH = ROOT / "data" / "gi_abs_regression_sample.parquet"
 CHECK_PATH = ROOT / "outputs" / "logs" / "gi_abs_data_checks.json"
-TABLE_DIR = ROOT / "outputs" / "tables"
+TABLE_DIR = ROOT / "outputs" / "tables" / "regression" / "baseline"
 LOG_PATH = ROOT / "outputs" / "logs" / "gi_abs_regression.txt"
 
 CONTROLS = [
@@ -232,7 +232,7 @@ for label, regressors in specifications:
 # %%
 # 4. 写出 SameAF 结果、全部系数和运行记录
 TABLE_DIR.mkdir(parents=True, exist_ok=True)
-pd.DataFrame(same_rows).to_csv(TABLE_DIR / "gi_abs_sameaf_results.csv", index=False, encoding="utf-8-sig")
-pd.concat(full_rows, ignore_index=True).to_csv(TABLE_DIR / "gi_abs_full_coefficients.csv", index=False, encoding="utf-8-sig")
+pd.DataFrame(same_rows).to_csv(TABLE_DIR / "gi_abs_sameaf_v0.csv", index=False, encoding="utf-8-sig")
+pd.concat(full_rows, ignore_index=True).to_csv(TABLE_DIR / "gi_abs_coefficients_v0.csv", index=False, encoding="utf-8-sig")
 LOG_PATH.write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 print("\n".join(log_lines))

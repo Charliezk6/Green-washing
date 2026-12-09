@@ -12,7 +12,7 @@ import pandas as pd
 # 0. 路径和进入回归的变量
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_PATH = ROOT / "data" / "gi_abs_regression_sample.parquet"
-TABLE_PATH = ROOT / "outputs" / "tables" / "gi_abs_descriptive_statistics.csv"
+TABLE_PATH = ROOT / "outputs" / "tables" / "sample" / "gi_abs_descriptive_statistics.csv"
 EXPECTED_PAIRS = 1_467_029
 
 CONTROLS = [

@@ -390,7 +390,7 @@ info = {
 # %%
 # 8. 写出回归样本、样本流水、缩尾边界和核对结果
 data_dir = ROOT / "data"
-table_dir = ROOT / "outputs" / "tables"
+table_dir = ROOT / "outputs" / "tables" / "sample"
 log_dir = ROOT / "outputs" / "logs"
 for directory in (data_dir, table_dir, log_dir):
     directory.mkdir(parents=True, exist_ok=True)

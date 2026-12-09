@@ -42,7 +42,7 @@
 
 [baseline](outputs/tables/regression/baseline) 是脚本 02 写出的 V0 原始表：[gi_abs_sameaf_v0.csv](outputs/tables/regression/baseline/gi_abs_sameaf_v0.csv) 和 [gi_abs_coefficients_v0.csv](outputs/tables/regression/baseline/gi_abs_coefficients_v0.csv)。这组系数已经在上面的长表里，阅读时用长表即可。
 
-## 二、分布图怎么做的
+## 二、分布图
 
 两张图都由 [04_plot_xy_fit.py](scripts/04_plot_xy_fit.py) 在最终配对样本上画出。
 
@@ -63,6 +63,6 @@
 - **V2**：因变量改为 `AbsGI` 的行业内 z-score，口径与第二张图的右栏相同。标准误仍是双向聚类。
 - **V3**：因变量与 V2 相同。标准误改为经典 OLS。点估计与 V2 相同。
 
-`SameAF` 的系数、标准误、t 值和 p 值见 [gi_abs_sameaf.csv](outputs/tables/regression/gi_abs_sameaf.csv)。四版对照见 [gi_abs_version_index.csv](outputs/tables/regression/gi_abs_version_index.csv)。
+`SameAF` 的系数、标准误、t 值和 p 值见 [gi_abs_sameaf.csv](outputs/tables/regression/gi_abs_sameaf.csv)。四个版本的对照见 [gi_abs_version_index.csv](outputs/tables/regression/gi_abs_version_index.csv)。
 
 其他变量的系数见 [gi_abs_coefficients.csv](outputs/tables/regression/gi_abs_coefficients.csv)。样本筛选、缩尾边界和描述统计分别见 [gi_abs_sample_flow.csv](outputs/tables/sample/gi_abs_sample_flow.csv)、[gi_abs_winsor_bounds.csv](outputs/tables/sample/gi_abs_winsor_bounds.csv) 和 [gi_abs_descriptive_statistics.csv](outputs/tables/sample/gi_abs_descriptive_statistics.csv)。行业缩放见 [gi_abs_zscore_industry_scale.csv](outputs/tables/regression/gi_abs_zscore_industry_scale.csv)。

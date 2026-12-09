@@ -1,0 +1,5 @@
+﻿因变量,说明,点估计
+AbsZ_X,原始实质性披露条数的行业内 z-score 之绝对差,双向聚类与经典OLS共用
+AbsZ_Y,原始象征性披露条数的行业内 z-score 之绝对差,双向聚类与经典OLS共用
+AbsZ_logX,log(1+实质性披露条数) 的行业内 z-score 之绝对差,双向聚类与经典OLS共用
+AbsZ_logY,log(1+象征性披露条数) 的行业内 z-score 之绝对差,双向聚类与经典OLS共用

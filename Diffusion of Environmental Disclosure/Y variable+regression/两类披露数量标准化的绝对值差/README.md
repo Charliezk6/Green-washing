@@ -80,6 +80,8 @@
 | `AbsZ_Y` | 只有自变量 | 0.010213 | 0.003295 | 3.099 | 0.0019 | *** |
 | `AbsZ_Y` | 全部控制变量 | 0.017332 | 0.003265 | 5.308 | <0.001 | *** |
 
+以上结果和原有的假设相反，这里体现同所配对的公司对实质性披露没什么影响，但是会让公司对的象征性披露差距变大
+
 `其他SameAF` 的系数、标准误、t 值和 p 值见 [count_abs_z_sameaf.csv](outputs/tables/regression/count_abs_z_sameaf.csv)。四条因变量的对照见 [count_abs_z_version_index.csv](outputs/tables/regression/count_abs_z_version_index.csv)。
 
 其他变量的系数见 [count_abs_z_coefficients.csv](outputs/tables/regression/count_abs_z_coefficients.csv)。运行记录见 [count_abs_z_regression.txt](outputs/logs/count_abs_z_regression.txt)。行业缩放见 [count_z_industry_scale.csv](outputs/tables/count_z_industry_scale.csv)。

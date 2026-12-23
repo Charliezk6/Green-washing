@@ -8,6 +8,7 @@
 
 - [01_plot_abs_z_distribution.py](scripts/01_plot_abs_z_distribution.py)：构造四条因变量、核对恒等式，并画下面两张分布图。
 - [02_run_count_abs_z_regression.py](scripts/02_run_count_abs_z_regression.py)：估计四条因变量对 `SameAF` 的回归。
+- [03_run_count_abs_z_se_compare.py](scripts/03_run_count_abs_z_se_compare.py)：在现有点估计上重算四套标准误。
 
 ### data
 
@@ -24,10 +25,15 @@
 - [count_abs_z_version_index.csv](outputs/tables/regression/count_abs_z_version_index.csv)：四条因变量各是什么，以及两种标准误共用点估计。
 - [count_abs_z_sameaf.csv](outputs/tables/regression/count_abs_z_sameaf.csv)：四条因变量、两种标准误、两条规格的 `SameAF` 结果。
 - [count_abs_z_coefficients.csv](outputs/tables/regression/count_abs_z_coefficients.csv)：同样划分下的全部系数。
+- [count_abs_z_sameaf_se_compare.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare.csv)：四条因变量、两条规格、四套标准误的 `SameAF` 对照。
+- [count_abs_z_sameaf_se_compare_long.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare_long.csv)：同一对照的长表。
+- [count_abs_z_coefficients_se_compare.csv](outputs/tables/regression/count_abs_z_coefficients_se_compare.csv)：四套标准误下的全部系数。
+- [count_abs_z_se_compare_notes.txt](outputs/tables/regression/count_abs_z_se_compare_notes.txt)：对照表注释。
 
 ### outputs/logs
 
 - [count_abs_z_regression.txt](outputs/logs/count_abs_z_regression.txt)：因变量分布、每个 `SameAF` 结果，以及聚类方差回退。
+- [count_abs_z_se_compare.txt](outputs/logs/count_abs_z_se_compare.txt)：四套标准误的运行记录。
 
 ## 二、构造
 
@@ -81,6 +87,8 @@
 | `AbsZ_Y` | 全部控制变量 | 0.017332 | 0.003265 | 5.308 | <0.001 | *** |
 
 以上结果和原有的假设相反，这里体现同所配对的公司对实质性披露没什么影响，但是会让公司对的象征性披露差距变大
+
+主推断改用 dyadic 标准误后，`AbsZ_Y` 在全部控制变量规格下的 `SameAF` 系数仍是 0.017332，标准误是 0.012870，p 值是 0.1780。四套标准误对照见 [count_abs_z_sameaf_se_compare.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare.csv)。
 
 `其他SameAF` 的系数、标准误、t 值和 p 值见 [count_abs_z_sameaf.csv](outputs/tables/regression/count_abs_z_sameaf.csv)。四条因变量的对照见 [count_abs_z_version_index.csv](outputs/tables/regression/count_abs_z_version_index.csv)。
 

@@ -8,6 +8,7 @@
 
 - [01_plot_geometry_distance.py](scripts/01_plot_geometry_distance.py)：由四条标准化绝对差计算两条几何距离，核对斜边公式，并画下面两张分布图。
 - [02_run_geometry_distance_regression.py](scripts/02_run_geometry_distance_regression.py)：估计两条几何距离对 `SameAF` 的回归。
+- [03_run_geometry_distance_se_compare.py](scripts/03_run_geometry_distance_se_compare.py)：在现有点估计上重算四套标准误。
 
 ### data
 
@@ -23,10 +24,15 @@
 - [geometry_distance_version_index.csv](outputs/tables/regression/geometry_distance_version_index.csv)：两条因变量各是什么，以及两种标准误共用点估计。
 - [geometry_distance_sameaf.csv](outputs/tables/regression/geometry_distance_sameaf.csv)：两条因变量、两种标准误、两条规格的 `SameAF` 结果。
 - [geometry_distance_coefficients.csv](outputs/tables/regression/geometry_distance_coefficients.csv)：同样划分下的全部系数。
+- [geometry_distance_sameaf_se_compare.csv](outputs/tables/regression/geometry_distance_sameaf_se_compare.csv)：两条因变量、两条规格、四套标准误的 `SameAF` 对照。
+- [geometry_distance_sameaf_se_compare_long.csv](outputs/tables/regression/geometry_distance_sameaf_se_compare_long.csv)：同一对照的长表。
+- [geometry_distance_coefficients_se_compare.csv](outputs/tables/regression/geometry_distance_coefficients_se_compare.csv)：四套标准误下的全部系数。
+- [geometry_distance_se_compare_notes.txt](outputs/tables/regression/geometry_distance_se_compare_notes.txt)：对照表注释。
 
 ### outputs/logs
 
 - [geometry_distance_regression.txt](outputs/logs/geometry_distance_regression.txt)：因变量分布、每个 `SameAF` 结果，以及聚类方差回退。
+- [geometry_distance_se_compare.txt](outputs/logs/geometry_distance_se_compare.txt)：四套标准误的运行记录。
 
 ## 二、构造
 
@@ -76,5 +82,7 @@
 原始条数的几何距离在加入全部控制变量后，同所配对远 0.017 个行业标准差，大约是该距离均值 1.407 的 1.2%。`log(1+条数)` 的几何距离在两个规格里都接近 0。
 
 全部 `SameAF` 的系数、标准误、t 值和 p 值见 [geometry_distance_sameaf.csv](outputs/tables/regression/geometry_distance_sameaf.csv)。两条因变量的对照见 [geometry_distance_version_index.csv](outputs/tables/regression/geometry_distance_version_index.csv)。
+
+主推断改用 dyadic 标准误后，`DistZ` 在全部控制变量规格下的 `SameAF` 系数仍是 0.016752，标准误是 0.018170，p 值是 0.3566。四套标准误对照见 [geometry_distance_sameaf_se_compare.csv](outputs/tables/regression/geometry_distance_sameaf_se_compare.csv)。
 
 其他变量的系数见 [geometry_distance_coefficients.csv](outputs/tables/regression/geometry_distance_coefficients.csv)。运行记录见 [geometry_distance_regression.txt](outputs/logs/geometry_distance_regression.txt)。

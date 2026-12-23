@@ -11,6 +11,8 @@
 - [03_describe_regression_variables.py](scripts/03_describe_regression_variables.py)：对进入回归的变量做描述统计。
 - [04_plot_xy_fit.py](scripts/04_plot_xy_fit.py)：画下面两张分布图。
 - [05_run_gi_abs_variants.py](scripts/05_run_gi_abs_variants.py)：估计 V1–V3，并与 V0 叠成对照表。
+- [06_diagnose_pair_panel.py](scripts/06_diagnose_pair_panel.py)：写出配对–年度面板诊断表。
+- [07_run_gi_abs_se_compare.py](scripts/07_run_gi_abs_se_compare.py)：在现有点估计上重算四套标准误，并与 StatsPAI 核对 dyadic 结果。
 
 ### data
 
@@ -26,10 +28,13 @@
 - [gi_abs_data_checks.json](outputs/logs/gi_abs_data_checks.json)：样本构造的核对结果。
 - [gi_abs_regression.txt](outputs/logs/gi_abs_regression.txt)：V0 的运行日志。
 - [gi_abs_variants.txt](outputs/logs/gi_abs_variants.txt)：V1–V3 的运行日志，以及系数核对。
+- [pair_panel_diagnostics.txt](outputs/logs/pair_panel_diagnostics.txt)：面板诊断表的运行记录。
+- [gi_abs_se_compare.txt](outputs/logs/gi_abs_se_compare.txt)：四套标准误的运行记录，以及 StatsPAI 核对。
 
 ### outputs/tables/sample
 
 - [gi_abs_sample_flow.csv](outputs/tables/sample/gi_abs_sample_flow.csv)：从原始配对到最终样本的筛选流水。
+- [pair_panel_diagnostics.csv](outputs/tables/sample/pair_panel_diagnostics.csv)：无序公司对数、每对出现年数、跨年重复行占比，以及同时作为 i 和 j 出现的公司数。
 - [gi_abs_winsor_bounds.csv](outputs/tables/sample/gi_abs_winsor_bounds.csv)：连续控制变量的 1%/99% 缩尾边界。
 - [gi_abs_descriptive_statistics.csv](outputs/tables/sample/gi_abs_descriptive_statistics.csv)：回归变量在最终样本上的描述统计。
 
@@ -41,6 +46,8 @@
 - [gi_abs_zscore_industry_scale.csv](outputs/tables/regression/gi_abs_zscore_industry_scale.csv)：每个行业用来做 `AbsGI` z-score 的配对数、均值和标准差。
 
 [baseline](outputs/tables/regression/baseline) 是脚本 02 写出的 V0 原始表：[gi_abs_sameaf_v0.csv](outputs/tables/regression/baseline/gi_abs_sameaf_v0.csv) 和 [gi_abs_coefficients_v0.csv](outputs/tables/regression/baseline/gi_abs_coefficients_v0.csv)。这组系数已经在上面的长表里，阅读时用长表即可。
+
+四套标准误的新对照另存在 [gi_abs_sameaf_se_compare.csv](outputs/tables/regression/gi_abs_sameaf_se_compare.csv)、[gi_abs_sameaf_se_compare_long.csv](outputs/tables/regression/gi_abs_sameaf_se_compare_long.csv) 和 [gi_abs_coefficients_se_compare.csv](outputs/tables/regression/gi_abs_coefficients_se_compare.csv)。表下注释见 [gi_abs_se_compare_notes.txt](outputs/tables/regression/gi_abs_se_compare_notes.txt)。
 
 ## 二、分布图
 
@@ -64,5 +71,7 @@
 - **V3**：因变量与 V2 相同。标准误改为经典 OLS。点估计与 V2 相同。
 
 `SameAF` 的系数、标准误、t 值和 p 值见 [gi_abs_sameaf.csv](outputs/tables/regression/gi_abs_sameaf.csv)。四个版本的对照见 [gi_abs_version_index.csv](outputs/tables/regression/gi_abs_version_index.csv)。
+
+配对样本是 2021–2024 年的配对–年度面板：无序公司对 526,801 个，其中 430,191 对跨年重复，93.4% 的回归行来自这些重复对。主推断改用 dyadic 标准误。四套标准误的 `SameAF` 对照见 [gi_abs_sameaf_se_compare.csv](outputs/tables/regression/gi_abs_sameaf_se_compare.csv)。`AbsGI` 和 `AbsGI_z` 在 dyadic 标准误下仍接近 0，且不显著。
 
 其他变量的系数见 [gi_abs_coefficients.csv](outputs/tables/regression/gi_abs_coefficients.csv)。样本筛选、缩尾边界和描述统计分别见 [gi_abs_sample_flow.csv](outputs/tables/sample/gi_abs_sample_flow.csv)、[gi_abs_winsor_bounds.csv](outputs/tables/sample/gi_abs_winsor_bounds.csv) 和 [gi_abs_descriptive_statistics.csv](outputs/tables/sample/gi_abs_descriptive_statistics.csv)。行业缩放见 [gi_abs_zscore_industry_scale.csv](outputs/tables/regression/gi_abs_zscore_industry_scale.csv)。

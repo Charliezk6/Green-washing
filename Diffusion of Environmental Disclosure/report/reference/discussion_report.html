@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Same-auditor pairs and environmental disclosure gaps, 2021–2024</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 16mm 18mm 16mm;
+      @bottom-center { content: counter(page); font-size: 9pt; color: #52606d; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #1f2933;
+      font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+    h1 {
+      font-size: 20pt;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 14pt;
+      margin: 16px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #d9e2ec;
+    }
+    h3 {
+      font-size: 11.5pt;
+      margin: 12px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    p { margin: 0 0 6px; }
+    .lead { margin-bottom: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 6px;
+      font-size: 9.4pt;
+      page-break-inside: avoid;
+    }
+    tr, thead { page-break-inside: avoid; }
+    .keep { page-break-inside: avoid; }
+    table.firms td:first-child, table.firms th:first-child { width: 46%; }
+    table.firms { font-size: 8.8pt; }
+    table.reg { font-size: 8.5pt; }
+    table.reg th, table.reg td { padding: 3px 5px; }
+    th, td {
+      border: 1px solid #d9e2ec;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f4f8;
+      text-align: left;
+      font-weight: 600;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .notes {
+      font-size: 9pt;
+      color: #3e4c59;
+      margin: 0 0 12px;
+    }
+    figure {
+      margin: 8px 0 4px;
+      page-break-inside: avoid;
+    }
+    figure img {
+      width: 86%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.single img {
+      width: 72%;
+    }
+    .figrow {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      page-break-inside: avoid;
+      margin: 8px 0 4px;
+    }
+    .figrow figure {
+      flex: 1;
+      margin: 0;
+    }
+    .figrow figure img,
+    .figrow figure.single img {
+      width: 100%;
+    }
+    figcaption {
+      font-size: 9pt;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+    .small { font-size: 9.5pt; }
+    ul { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <h1>Same-auditor pairs and environmental disclosure gaps, 2021–2024</h1>
+  <p class="lead">In 2021–2024, 7.49% of the 2,051,610 same-industry firm pairs shared an audit firm (153,692 pairs). After requiring a defined GI and complete controls, 1,467,029 pairs remain, and 7.43% of those pairs share an audit firm (109,012 pairs). Same-auditor pairs have a GI gap close to that of other pairs. The raw symbolic-count gap is larger for same-auditor pairs under classical OLS standard errors. That association is weaker under two-way clustering by firm. The raw geometric distance shows the same pattern. Log-count gaps and log distance sit close to zero.</p>
+
+  <h2>1. Sample and profile</h2>
+
+  <h3>Source panel</h3>
+  <p>The firm-year panel is <code>combined_greenwashing_auditor_expertise_panel.csv</code>. It contains 18,077 firm-year observations, 4,949 firms, and years 2021–2024. Manufacturing firms keep the two-digit CSRC industry code. Other firms keep the one-digit section code. The industry field is <code>ExpertiseIndustryCode</code>.</p>
+
+  <h3>Auditor identifier cleaning</h3>
+  <p>The domestic signing firm is stored as <code>CleanInstitutionID</code>. <code>TerritoryAccountingFirm</code> and <code>AccountingFirmName</code> disagree on 194 firm-years. Of these, 193 are mapped back to the domestic institution code from the domestic firm name. One 2024 record, 中航成飞 (<code>302132</code>), has a missing domestic-firm field and keeps the original institution code 大信 <code>106423</code>. The mapping also joins renamed firms: 公证天业 <code>107053</code>, 北京大华国际 / 北京德皓国际 <code>10818013</code>, and 深圳大华国际 / 政旦志远 <code>10981942</code>. After cleaning, the panel contains 64 domestic audit firms.</p>
+  <p>The international Big 4 indicator is complete in 2021–2024. The domestic Top 10 list has 10 firms in each of 2021–2023. The 2024 source field is missing for the whole year, so <code>DomesticTop10_filled</code> carries the 2023 list forward. 普华永道中天 is on the 2022 Top 10 list and off the 2023 list, so in 2023 and 2024 it counts as Big 4 only.</p>
+
+  <h3>Pair construction</h3>
+  <p>Pairs are unordered. Within each year and each <code>ExpertiseIndustryCode</code>, every firm is paired with every other firm, and the smaller security code is stored as <code>i</code>. The pair file has 2,051,610 rows, 188 industry-year cells, and 47 industry codes. Every industry-year has at least two firms, so every firm enters at least one pair.</p>
+  <div class="keep">
+  <table>
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th class="num">Firms</th>
+        <th class="num">Industries</th>
+        <th class="num">Pairs</th>
+        <th class="num">Same-auditor pairs</th>
+        <th class="num">SameAF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2021</td><td class="num">4,080</td><td class="num">47</td><td class="num">396,621</td><td class="num">29,525</td><td class="num">7.44%</td></tr>
+      <tr><td>2022</td><td class="num">4,467</td><td class="num">47</td><td class="num">492,755</td><td class="num">36,494</td><td class="num">7.41%</td></tr>
+      <tr><td>2023</td><td class="num">4,765</td><td class="num">47</td><td class="num">578,249</td><td class="num">41,924</td><td class="num">7.25%</td></tr>
+      <tr><td>2024</td><td class="num">4,765</td><td class="num">47</td><td class="num">583,985</td><td class="num">45,749</td><td class="num">7.83%</td></tr>
+      <tr><td>All years</td><td class="num">4,949</td><td class="num">47</td><td class="num">2,051,610</td><td class="num">153,692</td><td class="num">7.49%</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: One row is one unordered firm pair in one industry-year. SameAF is the share of pairs whose two firms share a domestic audit firm in that year. The firm count in the last row is the number of distinct firms across 2021–2024.</p>
+  </div>
+  <p>The pair count rises from 396,621 in 2021 to 583,985 in 2024. The same-auditor share stays between 7.25% and 7.83%.</p>
+
+  <h3>Regression-sample restrictions</h3>
+  <p>The disclosure regressions use a subset of the pair file. Each restriction is applied in sequence. The remaining count on one row is the starting count on the next row.</p>
+  <div class="keep">
+  <table>
+    <thead>
+      <tr>
+        <th>Restriction</th>
+        <th class="num">Pairs before</th>
+        <th class="num">Pairs removed</th>
+        <th class="num">Pairs remaining</th>
+        <th class="num">Same-auditor pairs remaining</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Original unordered pairs</td><td class="num">2,051,610</td><td class="num">0</td><td class="num">2,051,610</td><td class="num">153,692</td></tr>
+      <tr><td>GI missing on either side</td><td class="num">2,051,610</td><td class="num">384,300</td><td class="num">1,667,310</td><td class="num">123,890</td></tr>
+      <tr><td>Size, Lev, ROA, CFO, FirmAge, SOE, BoardSize, IndependentDirectorRatio, or IsChangeFirm missing</td><td class="num">1,667,310</td><td class="num">544</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
+      <tr><td>Big4 missing on either side</td><td class="num">1,666,766</td><td class="num">0</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
+      <tr><td>AuditorTenure missing on either side</td><td class="num">1,666,766</td><td class="num">424</td><td class="num">1,666,342</td><td class="num">123,866</td></tr>
+      <tr><td>LnAuditFee missing on either side</td><td class="num">1,666,342</td><td class="num">3,899</td><td class="num">1,662,443</td><td class="num">123,503</td></tr>
+      <tr><td>Dual missing on either side</td><td class="num">1,662,443</td><td class="num">56,256</td><td class="num">1,606,187</td><td class="num">120,202</td></tr>
+      <tr><td>Growth missing on either side</td><td class="num">1,606,187</td><td class="num">139,158</td><td class="num">1,467,029</td><td class="num">109,012</td></tr>
+      <tr><td>Eight diffusion channels merged</td><td class="num">1,467,029</td><td class="num">0</td><td class="num">1,467,029</td><td class="num">109,012</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: GI is missing when total green-disclosure count is 0. Of the 384,300 pairs dropped for missing GI, GI is missing only for i in 79,818 pairs, only for j in 281,008 pairs, and for both firms in 23,474 pairs. FirmAge = −1 is treated as missing. Growth requires a positive lagged operating revenue from the previous calendar year.</p>
+  </div>
+  <p>The regression sample has 1,467,029 pairs, 4,604 firms, 15,380 firm-years, 47 industries, and 187 industry-year cells. One firm-year, 002023 in 2021 and industry C43, does not enter any retained pair. Each retained industry-year pair is one observation.</p>
+
+  <h3>Industry and audit-firm profile</h3>
+  <p>C39 accounts for 602,352 pairs, 29.36% of the pair file. SameAF in C39 is 7.95%. The next largest industries by pair count are I (269,761 pairs, 13.15%) and C26 (194,905 pairs, 9.50%).</p>
+  <p>Same-auditor pairs are concentrated in a few large domestic firms. The five firms below account for 127,169 of the 153,692 same-auditor pairs (82.74%).</p>
+  <div class="keep">
+  <table class="firms">
+    <thead>
+      <tr>
+        <th>Audit firm</th>
+        <th class="num">Firm-years</th>
+        <th class="num">Same-auditor pairs</th>
+        <th class="num">Share of same-auditor pairs</th>
+        <th class="num">Shared signing-auditor rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>立信会计师事务所(特殊普通合伙)</td><td class="num">2,524</td><td class="num">44,820</td><td class="num">29.16%</td><td class="num">0.96%</td></tr>
+      <tr><td>天健会计师事务所(特殊普通合伙)</td><td class="num">2,476</td><td class="num">41,236</td><td class="num">26.83%</td><td class="num">0.97%</td></tr>
+      <tr><td>容诚会计师事务所(特殊普通合伙)</td><td class="num">1,415</td><td class="num">16,101</td><td class="num">10.48%</td><td class="num">1.76%</td></tr>
+      <tr><td>大华会计师事务所(特殊普通合伙)</td><td class="num">1,288</td><td class="num">13,295</td><td class="num">8.65%</td><td class="num">1.37%</td></tr>
+      <tr><td>信永中和会计师事务所(特殊普通合伙)</td><td class="num">1,340</td><td class="num">11,717</td><td class="num">7.62%</td><td class="num">1.49%</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Pair counts are same-industry, same-year client pairs of that firm. The shared signing-auditor rate is the share of those pairs with at least one overlapping signing auditor.</p>
+  </div>
+  <p>Big 4 same-industry client pairs are smaller: 安永华明 1,254 pairs, 普华永道中天 539 pairs, 毕马威华振 419 pairs, and 德勤华永 203 pairs.</p>
+
+  <h2>2. Same-auditor measures and descriptives</h2>
+
+  <h3>Definitions</h3>
+  <p><code>SameAF</code> equals 1 when the two firms share a cleaned domestic audit firm in that year, and 0 otherwise. It is defined on all 2,051,610 pairs.</p>
+  <p>Switch variables require both firms to have a record in the previous year. <code>ChgCo</code> equals 1 when the pair moves from different firms to the same firm. <code>BreakCo</code> equals 1 when the pair moves from the same firm to different firms. <code>ChgCo_FromDiff</code> is defined only on pairs that had different auditors in the previous year. These three variables are empty in 2021.</p>
+  <p>Big 4 and domestic Top 10 indicators, and the signing-auditor overlap measures, are defined on same-auditor pairs. <code>AnySharedAud</code> equals 1 when the two engagement teams share at least one signing auditor. <code>SameAud</code> equals 1 when the two teams are identical. Nineteen same-auditor pairs have a missing signing-auditor field and have no overlap measures.</p>
+  <p>SameAF records a shared audit firm. Shared signing auditors are a separate measure: among same-auditor pairs with non-missing signing auditors, 1.53% share at least one signing auditor, and 0.18% have identical teams.</p>
+
+  <h3>Pair-level descriptives</h3>
+  <div class="keep">
+  <table>
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Applicable sample</th>
+        <th class="num">Pairs</th>
+        <th class="num">Pairs equal to 1</th>
+        <th class="num">Mean</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>SameAF</td><td>All industry-year pairs</td><td class="num">2,051,610</td><td class="num">153,692</td><td class="num">7.49%</td></tr>
+      <tr><td>ChgCo</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,503</td><td class="num">1.37%</td></tr>
+      <tr><td>ChgCo_FromDiff</td><td>Previous-year different-auditor pairs</td><td class="num">1,315,447</td><td class="num">19,503</td><td class="num">1.48%</td></tr>
+      <tr><td>BreakCo</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,039</td><td class="num">1.34%</td></tr>
+      <tr><td>SameBig4</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">2,415</td><td class="num">1.57%</td></tr>
+      <tr><td>SameBig10</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">133,335</td><td class="num">86.75%</td></tr>
+      <tr><td>AnySharedAud</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">2,356</td><td class="num">1.53%</td></tr>
+      <tr><td>SameAud</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">275</td><td class="num">0.18%</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Means are pair-level shares. SameBig4 and later rows use the same-auditor subsample. Signing-auditor similarity means are SimRt = 0.0042 and SimJaccard = 0.0061 on 153,673 pairs.</p>
+  </div>
+
+  <div class="keep">
+  <table>
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th class="num">SameAF</th>
+        <th class="num">ChgCo</th>
+        <th class="num">SameBig4</th>
+        <th class="num">SameBig10</th>
+        <th class="num">AnySharedAud</th>
+        <th class="num">SameAud</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2021</td><td class="num">7.44%</td><td class="num">—</td><td class="num">1.63%</td><td class="num">87.26%</td><td class="num">1.54%</td><td class="num">0.20%</td></tr>
+      <tr><td>2022</td><td class="num">7.41%</td><td class="num">0.81%</td><td class="num">1.69%</td><td class="num">78.22%</td><td class="num">1.61%</td><td class="num">0.20%</td></tr>
+      <tr><td>2023</td><td class="num">7.25%</td><td class="num">0.87%</td><td class="num">1.58%</td><td class="num">90.67%</td><td class="num">1.52%</td><td class="num">0.19%</td></tr>
+      <tr><td>2024</td><td class="num">7.83%</td><td class="num">2.22%</td><td class="num">1.44%</td><td class="num">89.65%</td><td class="num">1.48%</td><td class="num">0.14%</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: SameBig4 and later columns are means on that year’s same-auditor pairs. 2024 has 19 fewer signing-auditor observations than same-auditor pairs. ChgCo is empty in 2021 because there is no 2020 pair file in this sample.</p>
+  </div>
+  <p>The share of pairs that switch onto the same auditor rises from 0.81% in 2022 to 2.22% in 2024. Domestic Top 10 pairs are 86.75% of same-auditor pairs over the four years.</p>
+
+  <h2>3. Competing diffusion channels</h2>
+  <p>Nine pair-level 0/1 channels are measured on the full pair file of 2,051,610 pairs. Each channel is a possible link other than the shared audit firm.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th>Rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>SameGroup</td><td>Same non-empty ultimate controller, excluding SASAC names</td></tr>
+      <tr><td>SameBlockholder</td><td>Share at least one holder with ownership of at least 5%, excluding HKSCC</td></tr>
+      <tr><td>SameProvince</td><td>Same registered province</td></tr>
+      <tr><td>SameCity</td><td>Same registered city</td></tr>
+      <tr><td>SameOfficeZip4</td><td>Any office postcode pair shares the first four digits</td></tr>
+      <tr><td>BoardInterlock</td><td>Share at least one director or executive; supervisors excluded</td></tr>
+      <tr><td>SameIndepDir</td><td>The same person is an independent director on one side and a director or executive on the other</td></tr>
+      <tr><td>SupplyChainLink</td><td>One firm lists the other as a listed top-five customer or supplier</td></tr>
+      <tr><td>BothInquired</td><td>Both firms received an annual-report inquiry letter in the current or previous year</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Source tables are year-end shareholder, controller, listing, director, supply-chain, and inquiry files. SupplyChainLink requires the counterpart to be a listed firm with a disclosed security code.</p>
+
+  <div class="keep">
+  <table>
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th class="num">Phi with SameAF</th>
+        <th class="num">Same-auditor share</th>
+        <th class="num">Other-pair share</th>
+        <th class="num">Clustered coefficient</th>
+        <th class="num">t</th>
+        <th class="num">VIF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>SameProvince</td><td class="num">0.0643</td><td class="num">19.77%</td><td class="num">11.74%</td><td class="num">0.0771</td><td class="num">14.60</td><td class="num">1.59</td></tr>
+      <tr><td>SameCity</td><td class="num">0.0331</td><td class="num">7.45%</td><td class="num">4.73%</td><td class="num">0.0269</td><td class="num">9.75</td><td class="num">2.08</td></tr>
+      <tr><td>SameGroup</td><td class="num">0.0297</td><td class="num">0.28%</td><td class="num">0.03%</td><td class="num">0.0025</td><td class="num">4.49</td><td class="num">1.06</td></tr>
+      <tr><td>SameOfficeZip4</td><td class="num">0.0220</td><td class="num">3.86%</td><td class="num">2.53%</td><td class="num">0.0135</td><td class="num">8.00</td><td class="num">1.51</td></tr>
+      <tr><td>BoardInterlock</td><td class="num">0.0154</td><td class="num">0.52%</td><td class="num">0.23%</td><td class="num">0.0030</td><td class="num">7.32</td><td class="num">3.96</td></tr>
+      <tr><td>SameBlockholder</td><td class="num">0.0126</td><td class="num">0.20%</td><td class="num">0.07%</td><td class="num">0.0014</td><td class="num">4.40</td><td class="num">1.11</td></tr>
+      <tr><td>SameIndepDir</td><td class="num">0.0078</td><td class="num">0.30%</td><td class="num">0.17%</td><td class="num">0.0013</td><td class="num">4.72</td><td class="num">3.84</td></tr>
+      <tr><td>SupplyChainLink</td><td class="num">0.0009</td><td class="num">0.01%</td><td class="num">0.01%</td><td class="num">0.0000</td><td class="num">0.81</td><td class="num">1.00</td></tr>
+      <tr><td>BothInquired</td><td class="num">−0.0083</td><td class="num">0.96%</td><td class="num">1.31%</td><td class="num">−0.0035</td><td class="num">−5.28</td><td class="num">1.00</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Shares use 153,692 same-auditor pairs and 1,897,918 other pairs. The clustered coefficient is from a regression of the channel on SameAF after removing industry-year means. Standard errors are two-way clustered by the two firms. VIF is from a regression that includes SameAF and all nine channels.</p>
+  </div>
+  <p>Same-province is the most common overlap: 19.77% of same-auditor pairs share a registered province, compared with 11.74% of other pairs. When all nine channels enter the industry-year demeaned regression, the VIF of SameAF is 1.01. BoardInterlock and SameIndepDir have Phi 0.85. The disclosure regressions keep BoardInterlock and drop SameIndepDir, so eight channels enter. SupplyChainLink covers 211 pairs in the full pair file, of which 21 are same-auditor pairs. In the regression sample it covers 156 pairs.</p>
+
+  <h2>4. Disclosure measures and distributions</h2>
+
+  <h3>GI and the GI gap</h3>
+  <p>The firm-year substantive count is <code>X_实质性披露</code>. The symbolic count is <code>Y_象征性披露</code>. Total green-disclosure count equals the sum of the two. GI is the substantive share of that total. GI is defined only when the total count is greater than 0. In the 18,077 firm-year panel, 1,594 firm-years have a total count of 0 and a missing GI.</p>
+  <p>The pair outcome is <code>AbsGI = |GI_i − GI_j|</code>. The symbolic-share gap equals AbsGI, because the symbolic share is 1 − GI. AbsGI measures a difference in disclosure mix. It does not measure a difference in disclosure counts.</p>
+  <p>On the 15,380 firm-years that enter the regression pairs, GI has mean 0.207, median 0.192, and standard deviation 0.188. GI equals 0 on 30.9% of those firm-years. On the 1,467,029 pairs, AbsGI has mean 0.188, median 0.162, and standard deviation 0.154. AbsGI equals 0 on 12.2% of pairs.</p>
+
+  <figure>
+    <img src="../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_distribution.png" alt="GI and AbsGI distributions">
+    <figcaption>Figure 1. Firm-year GI and pair AbsGI on the regression sample. Left: 15,380 firm-years. Right: 1,467,029 pairs. Bin width 0.02. Solid line: mean. Dashed line: median.</figcaption>
+  </figure>
+  <p>Most firm-year GI values sit near zero or in a middle band below 0.6. Pair gaps pile up near zero and then decline.</p>
+
+  <figure>
+    <img src="../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_zscore_distribution.png" alt="Industry z-score distributions of GI and AbsGI">
+    <figcaption>Figure 2. Industry z-scores of firm-year GI and pair AbsGI. Industry means and standard deviations pool 2021–2024 within ExpertiseIndustryCode. Bin width 0.20.</figcaption>
+  </figure>
+  <p>After the industry z-score, both distributions are centered at 0. The AbsGI z-score has median −0.189.</p>
+
+  <h3>Count gaps</h3>
+  <p>Count outcomes use the same 1,467,029 pairs. Standardization uses the 15,380 firm-years that appear in those pairs, with each firm-year counted once. Within each industry, the firm-year count is centered and divided by the industry standard deviation. The pair outcome is the absolute difference of the two z-scores. Because the industry mean cancels, this gap equals the raw count gap divided by the industry firm-year standard deviation.</p>
+  <p>Four count gaps are used: <code>AbsZ_X</code> and <code>AbsZ_Y</code> from raw counts, and <code>AbsZ_logX</code> and <code>AbsZ_logY</code> from <code>log(1+count)</code>. A gap of 0 means the two firms have the same count. AbsZ_X equals 0 on 13.0% of pairs. AbsZ_Y equals 0 on 2.0% of pairs.</p>
+  <p>Raw-count gaps: AbsZ_X has mean 0.890, median 0.526, and standard deviation 1.110; 0.50% of pairs exceed 6. AbsZ_Y has mean 0.954, median 0.635, and standard deviation 1.051; 0.49% of pairs exceed 6. Log-count gaps: AbsZ_logX has mean 1.099, median 0.951, and standard deviation 0.885. AbsZ_logY has mean 1.131, median 0.968, and standard deviation 0.842.</p>
+
+  <figure>
+    <img src="../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_abs_z_distribution.png" alt="Raw count standardized absolute gaps">
+    <figcaption>Figure 3. Standardized absolute gaps in raw disclosure counts. Left: substantive counts. Right: symbolic counts. Sample: 1,467,029 pairs. Bin width 0.20. Values above 6 are omitted from the bars and reported in the figure title.</figcaption>
+  </figure>
+  <p>Both raw-count gaps are right-skewed. The symbolic-count gap has a higher mean and median than the substantive-count gap.</p>
+
+  <figure>
+    <img src="../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_log_abs_z_distribution.png" alt="Log count standardized absolute gaps">
+    <figcaption>Figure 4. Standardized absolute gaps after log(1+count). Left: substantive counts. Right: symbolic counts. Sample: 1,467,029 pairs. Bin width 0.10. Values above 4 are omitted from the bars and reported in the figure title.</figcaption>
+  </figure>
+  <p>The log transformation reduces the right tail. The two log-count gaps have similar means, 1.099 and 1.131.</p>
+
+  <h3>Geometric distance</h3>
+  <p>Each firm-year is a point in the plane of substantive and symbolic z-scores. The geometric distance is the straight-line length between the two points in a pair:</p>
+  <p><code>DistZ = sqrt(AbsZ_X² + AbsZ_Y²)</code><br>
+     <code>DistZ_log = sqrt(AbsZ_logX² + AbsZ_logY²)</code></p>
+  <p>DistZ equals 0 only when both counts match. That occurs on 18,640 pairs, 1.3% of the sample. Distance measures joint count similarity. It combines the two disclosure types into one length.</p>
+  <p>DistZ has mean 1.407, median 0.993, and standard deviation 1.436; 0.88% of pairs exceed 7. DistZ_log has mean 1.670, median 1.485, and standard deviation 1.091; 0.93% of pairs exceed 4.5.</p>
+
+  <div class="figrow">
+    <figure class="single">
+      <img src="../Y variable+regression/两类披露数量的几何距离/outputs/figures/geometry_distance_distribution.png" alt="Geometric distance of raw counts">
+      <figcaption>Figure 5. Raw-count geometric distance. Sample: 1,467,029 pairs. Bin width 0.20.</figcaption>
+    </figure>
+    <figure class="single">
+      <img src="../Y variable+regression/两类披露数量的几何距离/outputs/figures/geometry_log_distance_distribution.png" alt="Geometric distance of log counts">
+      <figcaption>Figure 6. Log-count geometric distance. Sample: 1,467,029 pairs. Bin width 0.15.</figcaption>
+    </figure>
+  </div>
+  <p>The raw-count distance has a long right tail. The mean, 1.407, lies above the median, 0.993. The log-count distance is more evenly spread. The mean is 1.670 and the median is 1.485.</p>
+
+  <h2>5. Associations between SameAF and disclosure gaps</h2>
+  <p>All regressions use the 1,467,029-pair sample, with industry fixed effects and year fixed effects. The first specification includes SameAF only. The second adds 28 pair controls and 8 diffusion channels. Continuous firm-year controls are winsorized at the 1st and 99th percentiles, then converted to the pair minimum and the pair absolute difference. The 14 control variables are Size, Lev, ROA, CFO, Growth, FirmAge, SOE, Dual, BoardSize, IndependentDirectorRatio, Big4, LnAuditFee, AuditorTenure, and IsChangeFirm.</p>
+  <p>The SameAF coefficient is the gap for same-auditor pairs minus the gap for other pairs. A positive coefficient means same-auditor pairs are farther apart on that outcome. Standard errors are reported in two ways: two-way clustered by the two firms, and classical OLS. Point estimates are the same under the two standard-error calculations. In the tables, standard errors are in parentheses and two-sided p-values are in brackets.</p>
+
+  <div class="keep">
+  <h3>GI gap</h3>
+  <table class="reg">
+    <thead>
+      <tr>
+        <th>Outcome</th>
+        <th>Specification</th>
+        <th class="num">SameAF</th>
+        <th class="num">Two-way cluster</th>
+        <th class="num">Classical OLS</th>
+        <th class="num">Pairs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>AbsGI</td><td>SameAF only</td><td class="num">−0.000772</td><td class="num">(0.001410) [0.584]</td><td class="num">(0.000476) [0.105]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsGI</td><td>Full controls</td><td class="num">0.000070</td><td class="num">(0.001350) [0.959]</td><td class="num">(0.000479) [0.884]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsGI z-score</td><td>SameAF only</td><td class="num">−0.005117</td><td class="num">(0.009440) [0.588]</td><td class="num">(0.003150) [0.104]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsGI z-score</td><td>Full controls</td><td class="num">0.000574</td><td class="num">(0.009042) [0.949]</td><td class="num">(0.003171) [0.856]</td><td class="num">1,467,029</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: AbsGI is the absolute GI gap, on a 0–1 scale. The z-score version is the industry z-score of AbsGI. All models include industry and year fixed effects. Full controls are 28 pair controls and 8 channels. Two-way clustered standard errors use 证券代码_i and 证券代码_j. Standard errors are in parentheses. Two-sided p-values are in brackets. None of these SameAF coefficients is distinguishable from zero at the 10% level under either standard error.</p>
+  </div>
+  <p>Same-auditor pairs and other pairs have GI gaps of similar size. Adding controls moves the AbsGI coefficient from −0.000772 to 0.000070.</p>
+
+  <div class="keep">
+  <h3>Count gaps</h3>
+  <table class="reg">
+    <thead>
+      <tr>
+        <th>Outcome</th>
+        <th>Specification</th>
+        <th class="num">SameAF</th>
+        <th class="num">Two-way cluster</th>
+        <th class="num">Classical OLS</th>
+        <th class="num">Pairs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>AbsZ_X</td><td>SameAF only</td><td class="num">0.000514</td><td class="num">(0.014267) [0.971]</td><td class="num">(0.003470) [0.882]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_X</td><td>Full controls</td><td class="num">0.005818</td><td class="num">(0.012849) [0.651]</td><td class="num">(0.003406) [0.088]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_Y</td><td>SameAF only</td><td class="num">0.010213</td><td class="num">(0.013092) [0.435]</td><td class="num">(0.003295) [0.002]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_Y</td><td>Full controls</td><td class="num">0.017332</td><td class="num">(0.011994) [0.148]</td><td class="num">(0.003265) [&lt;0.001]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_logX</td><td>SameAF only</td><td class="num">−0.006420</td><td class="num">(0.007800) [0.410]</td><td class="num">(0.002784) [0.021]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_logX</td><td>Full controls</td><td class="num">−0.000705</td><td class="num">(0.007413) [0.924]</td><td class="num">(0.002797) [0.801]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_logY</td><td>SameAF only</td><td class="num">0.000013</td><td class="num">(0.008414) [0.999]</td><td class="num">(0.002649) [0.996]</td><td class="num">1,467,029</td></tr>
+      <tr><td>AbsZ_logY</td><td>Full controls</td><td class="num">0.004787</td><td class="num">(0.008028) [0.551]</td><td class="num">(0.002661) [0.072]</td><td class="num">1,467,029</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Outcomes are industry-standardized absolute count gaps. Units are industry firm-year standard deviations. All models include industry and year fixed effects. Full controls are 28 pair controls and 8 channels. Standard errors are in parentheses. Two-sided p-values are in brackets. Under classical OLS, AbsZ_Y is distinguishable from zero in both specifications, AbsZ_X with full controls has p = 0.088, AbsZ_logX with SameAF only has p = 0.021, and AbsZ_logY with full controls has p = 0.072. Under two-way clustering, none of these SameAF coefficients is distinguishable from zero at the 10% level.</p>
+  </div>
+  <p>The raw substantive-count gap for same-auditor pairs is close to the gap for other pairs. The raw symbolic-count gap is larger for same-auditor pairs by 0.010 industry standard deviations with SameAF only, and by 0.017 with full controls. Those two symbolic-count estimates remain positive under two-way clustering, with larger standard errors. After the log transformation, the SameAF coefficients move closer to zero, except for the negative log-substantive estimate in the SameAF-only specification.</p>
+
+  <div class="keep">
+  <h3>Geometric distance</h3>
+  <table class="reg">
+    <thead>
+      <tr>
+        <th>Outcome</th>
+        <th>Specification</th>
+        <th class="num">SameAF</th>
+        <th class="num">Two-way cluster</th>
+        <th class="num">Classical OLS</th>
+        <th class="num">Pairs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>DistZ</td><td>SameAF only</td><td class="num">0.007479</td><td class="num">(0.018372) [0.684]</td><td class="num">(0.004494) [0.096]</td><td class="num">1,467,029</td></tr>
+      <tr><td>DistZ</td><td>Full controls</td><td class="num">0.016752</td><td class="num">(0.016544) [0.311]</td><td class="num">(0.004406) [&lt;0.001]</td><td class="num">1,467,029</td></tr>
+      <tr><td>DistZ_log</td><td>SameAF only</td><td class="num">−0.004641</td><td class="num">(0.010288) [0.652]</td><td class="num">(0.003434) [0.177]</td><td class="num">1,467,029</td></tr>
+      <tr><td>DistZ_log</td><td>Full controls</td><td class="num">0.003168</td><td class="num">(0.009776) [0.746]</td><td class="num">(0.003445) [0.358]</td><td class="num">1,467,029</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: DistZ is the Euclidean distance in the raw-count z-score plane. DistZ_log uses log(1+count) z-scores. Units are industry standard deviations of the underlying counts. All models include industry and year fixed effects. Full controls are 28 pair controls and 8 channels. Standard errors are in parentheses. Two-sided p-values are in brackets. Under classical OLS, DistZ has p = 0.096 with SameAF only and p &lt; 0.001 with full controls. Under two-way clustering, DistZ p-values are 0.684 and 0.311. DistZ_log is indistinguishable from zero under both standard errors.</p>
+  </div>
+  <p>With full controls, same-auditor pairs have a raw-count distance 0.017 industry standard deviations larger than other pairs under classical OLS. That gap is about 1.2% of the DistZ mean of 1.407. The log-count distance remains close to zero in both specifications.</p>
+
+  <h2>6. Checks and limitations</h2>
+  <p>The tables above already change one design feature at a time: controls, standard-error calculation, GI versus counts, raw counts versus logs, and separate count gaps versus geometric distance. The GI-gap association stays near zero in every one of those cuts. The raw symbolic-count and raw-distance associations are visible under classical OLS and weaker under two-way clustering.</p>
+  <p>Same-auditor pairs come mainly from a few large domestic firms. A check that drops those firms, or that estimates the association year by year, has not been run. Those cuts are the next sample checks.</p>
+  <ul>
+    <li>2021 has no lag, so switch variables are empty in that year.</li>
+    <li>Nineteen same-auditor pairs lack signing-auditor identifiers.</li>
+    <li>GI is missing for 1,594 firm-years with zero total disclosure; pairs that include those firm-years leave the regression sample.</li>
+    <li>SameIndepDir is measured in the channel file and omitted from the regressions because of its overlap with BoardInterlock.</li>
+    <li>The 2024 domestic Top 10 list is carried forward from 2023.</li>
+    <li>These estimates are associations on industry-year pairs. They do not identify a causal effect of sharing an audit firm.</li>
+  </ul>
+</body>
+</html>

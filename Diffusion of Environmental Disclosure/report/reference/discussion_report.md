@@ -1,0 +1,61 @@
+# Same-auditor pairs and environmental disclosure gaps, 2021–2024
+
+In 2021–2024, 7.49% of the 2,051,610 same-industry firm pairs shared an audit firm (153,692 pairs). After requiring a defined GI and complete controls, 1,467,029 pairs remain, and 7.43% of those pairs share an audit firm (109,012 pairs). Same-auditor pairs have a GI gap close to that of other pairs. The raw symbolic-count gap is larger for same-auditor pairs under classical OLS standard errors. That association is weaker under two-way clustering by firm. The raw geometric distance shows the same pattern. Log-count gaps and log distance sit close to zero.
+
+The printable source is [discussion_report.html](discussion_report.html). The circulated file is [discussion_report.pdf](discussion_report.pdf). Figures keep their original Chinese labels; English captions are in the HTML and PDF.
+
+## 1. Sample and profile
+
+The firm-year panel is `combined_greenwashing_auditor_expertise_panel.csv`: 18,077 firm-years, 4,949 firms, 2021–2024. Manufacturing keeps the two-digit CSRC code; other industries keep the one-digit section code.
+
+Auditor cleaning: 194 firm-years have disagreeing domestic-firm fields; 193 are remapped by name and 1 keeps the original code. After cleaning there are 64 domestic audit firms. The 2024 domestic Top 10 list is carried forward from 2023.
+
+Pairs are unordered industry-year pairs. The pair file has 2,051,610 rows and 153,692 same-auditor pairs.
+
+| Year | Firms | Industries | Pairs | Same-auditor pairs | SameAF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2021 | 4,080 | 47 | 396,621 | 29,525 | 7.44% |
+| 2022 | 4,467 | 47 | 492,755 | 36,494 | 7.41% |
+| 2023 | 4,765 | 47 | 578,249 | 41,924 | 7.25% |
+| 2024 | 4,765 | 47 | 583,985 | 45,749 | 7.83% |
+| All years | 4,949 | 47 | 2,051,610 | 153,692 | 7.49% |
+
+Regression restrictions, in order: missing GI on either side removes 384,300 pairs; core controls remove 544; Big4 removes 0; AuditorTenure removes 424; LnAuditFee removes 3,899; Dual removes 56,256; Growth removes 139,158; merging eight channels removes 0. The regression sample has 1,467,029 pairs, 4,604 firms, and 15,380 firm-years.
+
+C39 accounts for 602,352 pairs (29.36%). The five largest domestic firms account for 82.74% of same-auditor pairs.
+
+## 2. Same-auditor measures
+
+`SameAF` equals 1 when the two firms share a cleaned domestic audit firm. Switch variables require a previous-year record and are empty in 2021. Big 4, Top 10, and signing-auditor overlap are defined on same-auditor pairs. Among same-auditor pairs with signing auditors, 1.53% share at least one signing auditor and 0.18% have identical teams.
+
+## 3. Competing channels
+
+Nine 0/1 channels are measured on the full pair file. Same-province overlap is 19.77% among same-auditor pairs and 11.74% among other pairs. SameAF VIF is 1.01 when all nine channels enter. `BoardInterlock` and `SameIndepDir` have Phi 0.85, so regressions keep eight channels and drop `SameIndepDir`.
+
+## 4. Disclosure measures
+
+GI is the substantive share of total green-disclosure count, and is missing when the total is 0 (1,594 firm-years). `AbsGI = |GI_i − GI_j|`. Count gaps are industry-standardized absolute differences of raw counts and of `log(1+count)`. Geometric distance is the straight-line length in the two-count z-score plane.
+
+Existing figures:
+
+- GI and AbsGI: `../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_distribution.png`
+- Industry z-scores: `../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_zscore_distribution.png`
+- Raw count gaps: `../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_abs_z_distribution.png`
+- Log count gaps: `../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_log_abs_z_distribution.png`
+- Raw geometric distance: `../Y variable+regression/两类披露数量的几何距离/outputs/figures/geometry_distance_distribution.png`
+- Log geometric distance: `../Y variable+regression/两类披露数量的几何距离/outputs/figures/geometry_log_distance_distribution.png`
+
+## 5. Associations
+
+All regressions use 1,467,029 pairs, industry and year fixed effects, and either SameAF only or SameAF plus 28 pair controls and 8 channels. Two-way clustered standard errors by the two firms are the main uncertainty; classical OLS is also reported.
+
+- AbsGI and AbsGI z-score: SameAF coefficients near 0 under both standard errors.
+- Raw symbolic-count gap: positive under classical OLS; weaker under two-way clustering.
+- Raw geometric distance: same pattern as the symbolic-count gap.
+- Log-count gaps and log distance: close to 0.
+
+A positive gap coefficient means same-auditor pairs are farther apart on that outcome.
+
+## 6. Checks and limitations
+
+Completed checks: nested controls, two standard-error calculations, GI versus counts, raw versus log counts, and separate gaps versus geometric distance. Unfinished checks: dropping the large domestic firms that account for most same-auditor pairs, and year-by-year estimates. The estimates are industry-year pair associations.

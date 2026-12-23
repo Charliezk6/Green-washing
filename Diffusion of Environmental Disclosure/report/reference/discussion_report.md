@@ -47,7 +47,7 @@ Existing figures:
 
 ## 5. Associations
 
-All regressions use 1,467,029 pairs, industry and year fixed effects, and either SameAF only or SameAF plus 28 pair controls and 8 channels. Two-way clustered standard errors by the two firms are the main uncertainty; classical OLS is also reported.
+All regressions use 1,467,029 pairs, industry and year fixed effects, and either SameAF only or SameAF plus 28 pair controls and 8 channels. Two-way clustered standard errors by the two firms are the main uncertainty; classical OLS is also reported. The two-way variance is `(X'X)^{-1} (S_i + S_j - S_row) (X'X)^{-1}`, with scores `s_r = x_r e_r` and a `G/(G-1)` correction on each meat matrix. The HTML and PDF show the corresponding code.
 
 - AbsGI and AbsGI z-score: SameAF coefficients near 0 under both standard errors.
 - Raw symbolic-count gap: positive under classical OLS; weaker under two-way clustering.

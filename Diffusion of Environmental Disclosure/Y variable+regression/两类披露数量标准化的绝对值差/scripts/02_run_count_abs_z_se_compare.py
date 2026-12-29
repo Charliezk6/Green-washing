@@ -1,7 +1,8 @@
-"""在现有披露条数绝对差点估计上重算四套标准误。
+"""在披露条数标准化绝对差点估计上计算第二版四套标准误。
 
-样本、因变量、解释变量和行业、年度固定效应都与 02 相同。
-现有回归表不覆盖。新结果写入 *_se_compare 表。
+样本、因变量、解释变量和行业、年度固定效应沿用最终配对样本。
+四套标准误是经典 OLS、行交集双向聚类、面板修正双向聚类和 dyadic。
+主推断用 dyadic。结果写入 *_se_compare 表。
 """
 
 import sys
@@ -14,7 +15,6 @@ SHARED = ROOT.parent / "shared"
 sys.path.insert(0, str(SHARED))
 
 from pair_panel_se import (  # noqa: E402
-    COEF_TOLERANCE,
     FULL_REGRESSORS,
     PAIR_KEY,
     SE_TYPES,
@@ -32,12 +32,10 @@ from pair_panel_se import (  # noqa: E402
 
 GI_SAMPLE_PATH = ROOT.parents[0] / "GI绝对差回归" / "data" / "gi_abs_regression_sample.parquet"
 OUTCOME_PATH = ROOT / "data" / "count_abs_z_pairs.parquet"
-OLD_SAME_PATH = ROOT / "outputs" / "tables" / "regression" / "count_abs_z_sameaf.csv"
 TABLE_DIR = ROOT / "outputs" / "tables" / "regression"
 LOG_PATH = ROOT / "outputs" / "logs" / "count_abs_z_se_compare.txt"
 NOTE_PATH = TABLE_DIR / "count_abs_z_se_compare_notes.txt"
 OUTCOMES = ["AbsZ_X", "AbsZ_Y", "AbsZ_logX", "AbsZ_logY"]
-SE_TOLERANCE = 1e-8
 
 control_columns = [name for name in FULL_REGRESSORS if name != "SameAF"]
 gi = normalize_pairs(pd.read_parquet(
@@ -76,25 +74,6 @@ full["星号"] = blank_stars(full["星号"])
 same_long = full.loc[full["变量"].eq("SameAF")].copy()
 same_long = same_long.rename(columns={"系数": "SameAF系数"}).drop(columns=["变量"]).reset_index(drop=True)
 same_wide = sameaf_wide_table(full)
-
-old = pd.read_csv(OLD_SAME_PATH, encoding="utf-8-sig")
-old_map = {"双向聚类": "现有双向聚类", "经典OLS": "经典OLS"}
-for _, row in old.iterrows():
-    se_type = old_map[row["标准误类型"]]
-    matched = same_long.loc[
-        same_long["因变量"].eq(row["因变量"])
-        & same_long["规格"].eq(row["规格"])
-        & same_long["标准误类型"].eq(se_type)
-    ]
-    if len(matched) != 1:
-        raise AssertionError(f"旧表 {row['因变量']} {row['规格']} {row['标准误类型']} 没有对齐")
-    coef_gap = abs(float(matched["SameAF系数"].iloc[0]) - float(row["SameAF系数"]))
-    se_gap = abs(float(matched["标准误"].iloc[0]) - float(row["标准误"]))
-    if coef_gap >= COEF_TOLERANCE or se_gap >= SE_TOLERANCE:
-        raise AssertionError(
-            f"{row['因变量']} {row['规格']} {se_type} 与旧表不一致："
-            f"系数差 {coef_gap}，标准误差 {se_gap}"
-        )
 
 for row in same_wide.itertuples(index=False):
     log_lines.append(

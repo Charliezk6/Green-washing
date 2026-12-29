@@ -22,7 +22,7 @@ Pairs are unordered industry-year pairs. The pair file has 2,051,610 rows and 15
 
 Regression restrictions, in order: missing GI on either side removes 384,300 pairs; core controls remove 544; Big4 removes 0; AuditorTenure removes 424; LnAuditFee removes 3,899; Dual removes 56,256; Growth removes 139,158; merging eight channels removes 0. The regression sample has 1,467,029 pair-years, 4,604 firms, and 15,380 firm-years. There are 526,801 unordered firm pairs; 430,191 of those pairs appear in more than one year, and 93.4% of regression rows come from those repeated pairs. 4,506 firms appear as both i and j.
 
-C39 accounts for 602,352 pairs (29.36%). The five largest domestic firms account for 82.74% of same-auditor pairs.
+C39 (计算机、通信和其他电子设备制造业) accounts for 602,352 pairs (29.36%). The five largest domestic firms account for 82.74% of same-auditor pairs.
 
 ## 2. Same-auditor measures
 

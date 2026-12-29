@@ -1,18 +1,22 @@
 # 两类披露数量标准化绝对差
 
-本目录在 GI 绝对差的最终配对上，构造实质性披露条数和象征性披露条数的标准化绝对差，画出分布，并按 GI 绝对差回归的规格估计 `SameAF`。
+本目录在 GI 绝对差的最终配对上，构造实质性披露条数和象征性披露条数的标准化绝对差，画出分布，并按同一套规格估计 `SameAF`。
+
+当前阅读用第二版结果，主推断看 dyadic 标准误。第一版用了行交集双向聚类，文件在 [archive/Y变量回归_v1_有误双向聚类/两类披露数量标准化的绝对值差](../../../archive/Y变量回归_v1_有误双向聚类/两类披露数量标准化的绝对值差)。构造、分布图和行业缩放两版共用。第二版重跑只读构造产物和 [shared/pair_panel_se.py](../shared/pair_panel_se.py)。
 
 ## 一、文件夹
 
-### scripts
+### 共用构造：scripts
 
 - [01_plot_abs_z_distribution.py](scripts/01_plot_abs_z_distribution.py)：构造四条因变量、核对恒等式，并画下面两张分布图。
-- [02_run_count_abs_z_regression.py](scripts/02_run_count_abs_z_regression.py)：估计四条因变量对 `SameAF` 的回归。
-- [03_run_count_abs_z_se_compare.py](scripts/03_run_count_abs_z_se_compare.py)：在现有点估计上重算四套标准误。
+
+### 第二版：scripts
+
+- [02_run_count_abs_z_se_compare.py](scripts/02_run_count_abs_z_se_compare.py)：在现有点估计上计算四套标准误。
 
 ### data
 
-- [count_abs_z_pairs.parquet](data/count_abs_z_pairs.parquet)：配对键和四条因变量，供以后回归使用。
+- [count_abs_z_pairs.parquet](data/count_abs_z_pairs.parquet)：配对键和四条因变量，供回归使用。
 
 ### outputs/figures
 
@@ -22,9 +26,6 @@
 ### outputs/tables
 
 - [count_z_industry_scale.csv](outputs/tables/count_z_industry_scale.csv)：每个行业的公司–年度数、均值和标准差。原始条数和对数各有一组。
-- [count_abs_z_version_index.csv](outputs/tables/regression/count_abs_z_version_index.csv)：四条因变量各是什么，以及两种标准误共用点估计。
-- [count_abs_z_sameaf.csv](outputs/tables/regression/count_abs_z_sameaf.csv)：四条因变量、两种标准误、两条规格的 `SameAF` 结果。
-- [count_abs_z_coefficients.csv](outputs/tables/regression/count_abs_z_coefficients.csv)：同样划分下的全部系数。
 - [count_abs_z_sameaf_se_compare.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare.csv)：四条因变量、两条规格、四套标准误的 `SameAF` 对照。
 - [count_abs_z_sameaf_se_compare_long.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare_long.csv)：同一对照的长表。
 - [count_abs_z_coefficients_se_compare.csv](outputs/tables/regression/count_abs_z_coefficients_se_compare.csv)：四套标准误下的全部系数。
@@ -32,8 +33,11 @@
 
 ### outputs/logs
 
-- [count_abs_z_regression.txt](outputs/logs/count_abs_z_regression.txt)：因变量分布、每个 `SameAF` 结果，以及聚类方差回退。
 - [count_abs_z_se_compare.txt](outputs/logs/count_abs_z_se_compare.txt)：四套标准误的运行记录。
+
+### 第一版归档
+
+[archive/Y变量回归_v1_有误双向聚类/两类披露数量标准化的绝对值差](../../../archive/Y变量回归_v1_有误双向聚类/两类披露数量标准化的绝对值差) 保存第一版脚本、回归表和运行日志。说明见该目录的 [README.md](../../../archive/Y变量回归_v1_有误双向聚类/两类披露数量标准化的绝对值差/README.md)。
 
 ## 二、构造
 
@@ -64,32 +68,30 @@
 
 ![对数条数的标准化绝对差](outputs/figures/count_log_abs_z_distribution.png)
 
-## 四、回归
+## 四、第二版回归
 
-四条因变量使用同一套 1,467,029 对，都吸收行业固定效应和年度固定效应。每条因变量有两条规格：只有 `SameAF`，以及 `SameAF` 加上 28 个控制项和 8 个扩散通道。每种点估计报告两种标准误。
+四条因变量使用同一套 1,467,029 对，都吸收行业固定效应和年度固定效应。每条因变量有两条规格：只有 `SameAF`，以及 `SameAF` 加上 28 个控制项和 8 个扩散通道。四套标准误共用同一组系数。因变量已经是公司–年度条数的行业内 z-score 之绝对差，这里不再对配对绝对差做第二次 z-score。
 
-- **AbsZ_X，双向聚类**：因变量是原始实质性披露条数的标准化绝对差。标准误按 `证券代码_i` 和 `证券代码_j` 做双向聚类。
-- **AbsZ_X，经典 OLS**：因变量仍是 `AbsZ_X`。标准误改为经典 OLS。点估计与双向聚类相同。
-- **AbsZ_Y，双向聚类**：因变量是原始象征性披露条数的标准化绝对差。标准误仍是双向聚类。
-- **AbsZ_Y，经典 OLS**：因变量仍是 `AbsZ_Y`。标准误改为经典 OLS。点估计与双向聚类相同。
-- **AbsZ_logX，双向聚类**：因变量是 `log(1+实质性披露条数)` 的标准化绝对差。标准误仍是双向聚类。
-- **AbsZ_logX，经典 OLS**：因变量仍是 `AbsZ_logX`。标准误改为经典 OLS。点估计与双向聚类相同。
-- **AbsZ_logY，双向聚类**：因变量是 `log(1+象征性披露条数)` 的标准化绝对差。标准误仍是双向聚类。
-- **AbsZ_logY，经典 OLS**：因变量仍是 `AbsZ_logY`。标准误改为经典 OLS。点估计与双向聚类相同。
+四套标准误是：
 
-值得关注的结果如下，标准误都是经典 OLS。
+- 经典 OLS
+- 行交集双向聚类：第一版公式，交集项是 `S_row`，这里只作为对照
+- 面板修正双向聚类：交集项改为同一公司对跨年加总后的 `S_pair`
+- dyadic：主推断
 
-| 因变量 | 规格 | SameAF系数 | 标准误 | t值 | p值 | 星号 |
+主推断看 dyadic。值得关注的结果如下。
+
+| 因变量 | 规格 | SameAF系数 | dyadic标准误 | t值 | p值 | 星号 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `AbsZ_X` | 只有自变量 | 0.000514 | 0.003470 | 0.148 | 0.8822 | |
-| `AbsZ_X` | 全部控制变量 | 0.005818 | 0.003406 | 1.708 | 0.0876 | * |
-| `AbsZ_Y` | 只有自变量 | 0.010213 | 0.003295 | 3.099 | 0.0019 | *** |
-| `AbsZ_Y` | 全部控制变量 | 0.017332 | 0.003265 | 5.308 | <0.001 | *** |
+| `AbsZ_X` | 只有自变量 | 0.000514 | 0.015887 | 0.032 | 0.9742 | |
+| `AbsZ_X` | 全部控制变量 | 0.005818 | 0.014387 | 0.404 | 0.6859 | |
+| `AbsZ_Y` | 只有自变量 | 0.010213 | 0.014198 | 0.719 | 0.4719 | |
+| `AbsZ_Y` | 全部控制变量 | 0.017332 | 0.012870 | 1.347 | 0.1780 | |
+| `AbsZ_logX` | 只有自变量 | -0.006420 | 0.007888 | -0.814 | 0.4157 | |
+| `AbsZ_logX` | 全部控制变量 | -0.000705 | 0.007465 | -0.094 | 0.9248 | |
+| `AbsZ_logY` | 只有自变量 | 0.000013 | 0.008785 | 0.002 | 0.9988 | |
+| `AbsZ_logY` | 全部控制变量 | 0.004787 | 0.008308 | 0.576 | 0.5645 | |
 
-以上结果和原有的假设相反，这里体现同所配对的公司对实质性披露没什么影响，但是会让公司对的象征性披露差距变大
+`AbsZ_Y` 在全部控制变量规格下的 `SameAF` 系数是 0.017332。经典 OLS 标准误是 0.003265，p 值小于 0.001；dyadic 标准误是 0.012870，p 值是 0.1780。四套标准误对照见 [count_abs_z_sameaf_se_compare.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare.csv)。
 
-主推断改用 dyadic 标准误后，`AbsZ_Y` 在全部控制变量规格下的 `SameAF` 系数仍是 0.017332，标准误是 0.012870，p 值是 0.1780。四套标准误对照见 [count_abs_z_sameaf_se_compare.csv](outputs/tables/regression/count_abs_z_sameaf_se_compare.csv)。
-
-`其他SameAF` 的系数、标准误、t 值和 p 值见 [count_abs_z_sameaf.csv](outputs/tables/regression/count_abs_z_sameaf.csv)。四条因变量的对照见 [count_abs_z_version_index.csv](outputs/tables/regression/count_abs_z_version_index.csv)。
-
-其他变量的系数见 [count_abs_z_coefficients.csv](outputs/tables/regression/count_abs_z_coefficients.csv)。运行记录见 [count_abs_z_regression.txt](outputs/logs/count_abs_z_regression.txt)。行业缩放见 [count_z_industry_scale.csv](outputs/tables/count_z_industry_scale.csv)。
+其他变量的系数见 [count_abs_z_coefficients_se_compare.csv](outputs/tables/regression/count_abs_z_coefficients_se_compare.csv)。运行记录见 [count_abs_z_se_compare.txt](outputs/logs/count_abs_z_se_compare.txt)。行业缩放见 [count_z_industry_scale.csv](outputs/tables/count_z_industry_scale.csv)。

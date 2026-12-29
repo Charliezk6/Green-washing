@@ -1,7 +1,8 @@
-"""在现有 GI 点估计上重算四套标准误，并与 StatsPAI 核对 dyadic 结果。
+"""在 GI 绝对差点估计上计算第二版四套标准误，并与 StatsPAI 核对 dyadic 结果。
 
-样本、因变量、解释变量和行业、年度固定效应都与 02、05 相同。
-现有 V0–V3 表不覆盖。新结果写入 *_se_compare 表。
+样本、因变量、解释变量和行业、年度固定效应沿用最终配对样本。
+四套标准误是经典 OLS、行交集双向聚类、面板修正双向聚类和 dyadic。
+主推断用 dyadic。结果写入 *_se_compare 表，并写出 AbsGI 的行业缩放。
 """
 
 import json
@@ -17,7 +18,6 @@ SHARED = ROOT.parent / "shared"
 sys.path.insert(0, str(SHARED))
 
 from pair_panel_se import (  # noqa: E402
-    COEF_TOLERANCE,
     FULL_REGRESSORS,
     SE_TYPES,
     SPECIFICATIONS,
@@ -34,11 +34,10 @@ from pair_panel_se import (  # noqa: E402
 
 SAMPLE_PATH = ROOT / "data" / "gi_abs_regression_sample.parquet"
 CHECK_PATH = ROOT / "outputs" / "logs" / "gi_abs_data_checks.json"
-OLD_SAME_PATH = ROOT / "outputs" / "tables" / "regression" / "gi_abs_sameaf.csv"
 TABLE_DIR = ROOT / "outputs" / "tables" / "regression"
 LOG_PATH = ROOT / "outputs" / "logs" / "gi_abs_se_compare.txt"
 NOTE_PATH = TABLE_DIR / "gi_abs_se_compare_notes.txt"
-SE_TOLERANCE = 1e-8
+SCALE_PATH = TABLE_DIR / "gi_abs_zscore_industry_scale.csv"
 
 checks = json.loads(CHECK_PATH.read_text(encoding="utf-8"))
 if not checks.get("passed"):
@@ -55,11 +54,21 @@ scale = (
     .agg(配对数="size", AbsGI均值="mean", AbsGI标准差="std")
     .reset_index()
 )
+bad_scale = scale["AbsGI标准差"].isna() | scale["AbsGI标准差"].eq(0) | scale["配对数"].lt(2)
+if bad_scale.any():
+    bad_codes = "、".join(scale.loc[bad_scale, "ExpertiseIndustryCode"].astype(str))
+    raise AssertionError(f"这些行业无法做 z-score：{bad_codes}")
+if len(scale) != facts["行业数"]:
+    raise AssertionError(f"行业缩放表有 {len(scale)} 行，应为 {facts['行业数']}")
+
 center = data["ExpertiseIndustryCode"].map(scale.set_index("ExpertiseIndustryCode")["AbsGI均值"])
 spread = data["ExpertiseIndustryCode"].map(scale.set_index("ExpertiseIndustryCode")["AbsGI标准差"])
+abs_gi_z = ((data["AbsGI"] - center) / spread).to_numpy(dtype=float)
+if abs(float(abs_gi_z.mean())) > 1e-8:
+    raise AssertionError(f"AbsGI_z 的均值是 {float(abs_gi_z.mean())}，应接近 0")
 outcomes = {
     "AbsGI": data["AbsGI"].to_numpy(dtype=float),
-    "AbsGI_z": ((data["AbsGI"] - center) / spread).to_numpy(dtype=float),
+    "AbsGI_z": abs_gi_z,
 }
 
 frames = []
@@ -67,6 +76,7 @@ log_lines = [
     f"样本量 {facts['样本量']}，同所配对 {facts['同所配对数']}，行业 {facts['行业数']}，年度 {facts['年度数']}",
     f"被吸收的行业与年度效应个数 {codes['n_absorbed']}",
     f"无序公司对 {codes['n_pairs']}，节点公司 {codes['n_nodes']}",
+    f"行业缩放：{len(scale)} 个行业，最少配对 {int(scale['配对数'].min())}，最小标准差 {float(scale['AbsGI标准差'].min()):.6f}",
 ]
 fitted = {}
 for outcome_name, y in outcomes.items():
@@ -91,30 +101,6 @@ full["星号"] = blank_stars(full["星号"])
 same_long = full.loc[full["变量"].eq("SameAF")].copy()
 same_long = same_long.rename(columns={"系数": "SameAF系数"}).drop(columns=["变量"]).reset_index(drop=True)
 same_wide = sameaf_wide_table(full)
-
-old = pd.read_csv(OLD_SAME_PATH, encoding="utf-8-sig")
-old_map = {
-    ("AbsGI", "双向聚类"): "现有双向聚类",
-    ("AbsGI", "经典OLS"): "经典OLS",
-    ("AbsGI_z", "双向聚类"): "现有双向聚类",
-    ("AbsGI_z", "经典OLS"): "经典OLS",
-}
-for _, row in old.iterrows():
-    se_type = old_map[(row["因变量"], row["标准误类型"])]
-    matched = same_long.loc[
-        same_long["因变量"].eq(row["因变量"])
-        & same_long["规格"].eq(row["规格"])
-        & same_long["标准误类型"].eq(se_type)
-    ]
-    if len(matched) != 1:
-        raise AssertionError(f"旧表 {row['因变量']} {row['规格']} {row['标准误类型']} 没有对齐")
-    coef_gap = abs(float(matched["SameAF系数"].iloc[0]) - float(row["SameAF系数"]))
-    se_gap = abs(float(matched["标准误"].iloc[0]) - float(row["标准误"]))
-    if coef_gap >= COEF_TOLERANCE or se_gap >= SE_TOLERANCE:
-        raise AssertionError(
-            f"{row['因变量']} {row['规格']} {se_type} 与旧表不一致："
-            f"系数差 {coef_gap}，标准误差 {se_gap}"
-        )
 
 # StatsPAI 核对：去均值后的 AbsGI 对 SameAF，不另加截距。
 fit = fitted[("AbsGI", "只有自变量")]
@@ -190,6 +176,7 @@ TABLE_DIR.mkdir(parents=True, exist_ok=True)
 same_wide.to_csv(TABLE_DIR / "gi_abs_sameaf_se_compare.csv", index=False, encoding="utf-8-sig")
 same_long.to_csv(TABLE_DIR / "gi_abs_sameaf_se_compare_long.csv", index=False, encoding="utf-8-sig")
 full.to_csv(TABLE_DIR / "gi_abs_coefficients_se_compare.csv", index=False, encoding="utf-8-sig")
+scale.to_csv(SCALE_PATH, index=False, encoding="utf-8-sig")
 write_notes(NOTE_PATH)
 LOG_PATH.write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 print("\n".join(log_lines))

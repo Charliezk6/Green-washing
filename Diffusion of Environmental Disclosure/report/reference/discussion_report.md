@@ -26,15 +26,15 @@ C39 (计算机、通信和其他电子设备制造业) accounts for 602,352 pair
 
 ## 2. Same-auditor measures
 
-`SameAF` equals 1 when the two firms share a cleaned domestic audit firm. Switch variables require a previous-year record and are empty in 2021. Big 4, Top 10, and signing-auditor overlap are defined on same-auditor pairs. Among same-auditor pairs with signing auditors, 1.53% share at least one signing auditor and 0.18% have identical teams.
+$\mathit{SameAF}$ equals 1 when the two firms share a cleaned domestic audit firm. Switch variables require a previous-year record and are empty in 2021. Big 4, Top 10, and signing-auditor overlap are defined on same-auditor pairs. Among same-auditor pairs with signing auditors, 1.53% share at least one signing auditor and 0.18% have identical teams.
 
 ## 3. Competing channels
 
-Nine 0/1 channels are measured on the full pair file. Same-province overlap is 19.77% among same-auditor pairs and 11.74% among other pairs. SameAF VIF is 1.01 when all nine channels enter. `BoardInterlock` and `SameIndepDir` have Phi 0.85, so regressions keep eight channels and drop `SameIndepDir`.
+Nine 0/1 channels are measured on the full pair file. Same-province overlap is 19.77% among same-auditor pairs and 11.74% among other pairs. $\mathit{SameAF}$ VIF is 1.01 when all nine channels enter. $\mathit{BoardInterlock}$ and $\mathit{SameIndepDir}$ have Phi 0.85, so regressions keep eight channels and drop $\mathit{SameIndepDir}$.
 
 ## 4. Disclosure measures
 
-GI is the substantive share of total green-disclosure count, and is missing when the total is 0 (1,594 firm-years). `AbsGI = |GI_i − GI_j|`. Count gaps are industry-standardized absolute differences of raw counts and of `log(1+count)`. Geometric distance is the straight-line length in the two-count z-score plane.
+$\mathit{GI}$ is the substantive share of total green-disclosure count, and is missing when the total is 0 (1,594 firm-years). $\mathit{AbsGI}=\lvert GI_i-GI_j\rvert$. Count gaps are industry-standardized absolute differences of raw counts and of $\log(1+\mathit{count})$. Geometric distance is the straight-line length in the two-count z-score plane: $\mathit{DistZ}=\sqrt{\mathit{AbsZ\_X}^{2}+\mathit{AbsZ\_Y}^{2}}$.
 
 Existing figures:
 
@@ -47,9 +47,15 @@ Existing figures:
 
 ## 5. Associations
 
-All regressions use 1,467,029 pair-years, industry and year fixed effects, and either SameAF only or SameAF plus 28 pair controls and 8 channels. Four standard errors are reported: the earlier two-way cluster by the two firm columns, classical OLS, a panel-corrected two-way cluster, and a dyadic cluster. Dyadic clustering is the main uncertainty. The earlier two-way variance is `(X'X)^{-1} (S_i + S_j - S_row) (X'X)^{-1}`. The panel correction replaces `S_row` with `S_pair`, summing scores inside each unordered firm pair. The dyadic meat is `Σ_n S_n S_n' − Σ_p G_p G_p'`, where `S_n` sums scores of every pair-year that contains firm n and `G_p` sums scores of every year of unordered pair p. The HTML and PDF show the corresponding code.
+All regressions use 1,467,029 pair-years, industry and year fixed effects, and either $\mathit{SameAF}$ only or $\mathit{SameAF}$ plus 28 pair controls and 8 channels. Four standard errors are reported: the earlier two-way cluster by the two firm columns, classical OLS, a panel-corrected two-way cluster, and a dyadic cluster. Dyadic clustering is the main uncertainty. The earlier two-way variance is $(X'X)^{-1}(S_i+S_j-S_{\mathrm{row}})(X'X)^{-1}$. The panel correction replaces $S_{\mathrm{row}}$ with $S_{\mathrm{pair}}$, summing scores inside each unordered firm pair. The dyadic meat is $\sum_n S_n S_n'-\sum_p G_p G_p'$, where $S_n$ sums scores of every pair-year that contains firm $n$ and $G_p$ sums scores of every year of unordered pair $p$. The HTML and PDF show the corresponding code.
 
-- AbsGI and AbsGI z-score: SameAF coefficients near 0 under all four standard errors.
+The HTML and PDF now report three regression groups: GI gap, count gap, and geometric distance. Each group writes the full specification, including
+\[
+Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\gamma'\mathit{PairMin}_{ijt}+\delta'\mathit{PairAbs}_{ijt}+\theta'\mathit{Channels}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt},
+\]
+and a table with the $\mathit{SameAF}$ coefficient, four standard errors, observations, industry and year fixed effects, and Yes/No rows for pair minima, pair differences, and diffusion channels. Control coefficients are not listed.
+
+- $\mathit{AbsGI}$ and $\mathit{AbsGI}$ z-score: $\mathit{SameAF}$ coefficients near 0 under all four standard errors.
 - Raw symbolic-count gap: positive under classical OLS; weaker under two-way, panel two-way, and dyadic clustering.
 - Raw geometric distance: same pattern as the symbolic-count gap.
 - Log-count gaps and log distance: close to 0.

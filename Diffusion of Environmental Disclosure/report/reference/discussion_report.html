@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Same-auditor pairs and environmental disclosure gaps, 2021–2024</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
   <style>
     @page {
       size: A4;
@@ -48,8 +49,10 @@
     .keep { page-break-inside: avoid; }
     table.firms td:first-child, table.firms th:first-child { width: 46%; }
     table.firms { font-size: 8.8pt; }
-    table.reg { font-size: 7.6pt; }
-    table.reg th, table.reg td { padding: 3px 4px; }
+    table.reg { font-size: 8.2pt; }
+    table.reg th, table.reg td { padding: 3px 5px; }
+    table.reg td.se { color: #3e4c59; }
+    table.reg tr.foot td { background: #f8fafc; }
     th, td {
       border: 1px solid #d9e2ec;
       padding: 4px 6px;
@@ -102,9 +105,12 @@
     }
     code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
     .formula {
-      font-family: "Cambria Math", "Times New Roman", serif;
-      margin: 2px 0 8px 18px;
+      margin: 4px 0 10px;
+      overflow-x: auto;
     }
+    .katex { font-size: 1.05em; }
+    .katex-display { margin: 0.4em 0; }
+    th .katex, td .katex { font-size: 1em; }
     pre {
       font-family: Consolas, "Courier New", monospace;
       font-size: 7.5pt;
@@ -123,7 +129,7 @@
 </head>
 <body>
   <h1>Same-auditor pairs and environmental disclosure gaps, 2021–2024</h1>
-  <p class="lead">In 2021–2024, 7.49% of the 2,051,610 same-industry firm pairs shared an audit firm (153,692 pairs). After requiring a defined GI and complete controls, 1,467,029 pair-years remain, and 7.43% of those pairs share an audit firm (109,012 pairs). Same-auditor pairs have a GI gap close to that of other pairs. The raw symbolic-count gap is larger for same-auditor pairs under classical OLS standard errors. That association is weaker under two-way clustering, panel-corrected two-way clustering, and dyadic clustering. The raw geometric distance shows the same pattern. Log-count gaps and log distance sit close to zero.</p>
+  <p class="lead">In 2021–2024, 7.49% of the 2,051,610 same-industry firm pairs shared an audit firm (153,692 pairs). After requiring a defined \(\mathit{GI}\) and complete controls, 1,467,029 pair-years remain, and 7.43% of those pairs share an audit firm (109,012 pairs). Same-auditor pairs have a \(\mathit{GI}\) gap close to that of other pairs. The raw symbolic-count gap is larger for same-auditor pairs under classical OLS standard errors. That association is weaker under two-way clustering, panel-corrected two-way clustering, and dyadic clustering. The raw geometric distance shows the same pattern. Log-count gaps and log distance sit close to zero.</p>
 
   <h2>1. Sample and profile</h2>
 
@@ -145,7 +151,7 @@
         <th class="num">Industries</th>
         <th class="num">Pairs</th>
         <th class="num">Same-auditor pairs</th>
-        <th class="num">SameAF</th>
+        <th class="num">\(\mathit{SameAF}\)</th>
       </tr>
     </thead>
     <tbody>
@@ -156,7 +162,7 @@
       <tr><td>All years</td><td class="num">4,949</td><td class="num">47</td><td class="num">2,051,610</td><td class="num">153,692</td><td class="num">7.49%</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: One row is one unordered firm pair in one industry-year. SameAF is the share of pairs whose two firms share a domestic audit firm in that year. The firm count in the last row is the number of distinct firms across 2021–2024.</p>
+  <p class="notes">Notes: One row is one unordered firm pair in one industry-year. \(\mathit{SameAF}\) is the share of pairs whose two firms share a domestic audit firm in that year. The firm count in the last row is the number of distinct firms across 2021–2024.</p>
   </div>
   <p>The pair count rises from 396,621 in 2021 to 583,985 in 2024. The same-auditor share stays between 7.25% and 7.83%.</p>
 
@@ -175,17 +181,17 @@
     </thead>
     <tbody>
       <tr><td>Original unordered pairs</td><td class="num">2,051,610</td><td class="num">0</td><td class="num">2,051,610</td><td class="num">153,692</td></tr>
-      <tr><td>GI missing on either side</td><td class="num">2,051,610</td><td class="num">384,300</td><td class="num">1,667,310</td><td class="num">123,890</td></tr>
-      <tr><td>Size, Lev, ROA, CFO, FirmAge, SOE, BoardSize, IndependentDirectorRatio, or IsChangeFirm missing</td><td class="num">1,667,310</td><td class="num">544</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
-      <tr><td>Big4 missing on either side</td><td class="num">1,666,766</td><td class="num">0</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
-      <tr><td>AuditorTenure missing on either side</td><td class="num">1,666,766</td><td class="num">424</td><td class="num">1,666,342</td><td class="num">123,866</td></tr>
-      <tr><td>LnAuditFee missing on either side</td><td class="num">1,666,342</td><td class="num">3,899</td><td class="num">1,662,443</td><td class="num">123,503</td></tr>
-      <tr><td>Dual missing on either side</td><td class="num">1,662,443</td><td class="num">56,256</td><td class="num">1,606,187</td><td class="num">120,202</td></tr>
-      <tr><td>Growth missing on either side</td><td class="num">1,606,187</td><td class="num">139,158</td><td class="num">1,467,029</td><td class="num">109,012</td></tr>
+      <tr><td>\(\mathit{GI}\) missing on either side</td><td class="num">2,051,610</td><td class="num">384,300</td><td class="num">1,667,310</td><td class="num">123,890</td></tr>
+      <tr><td>\(\mathit{Size}\), \(\mathit{Lev}\), \(\mathit{ROA}\), \(\mathit{CFO}\), \(\mathit{FirmAge}\), \(\mathit{SOE}\), \(\mathit{BoardSize}\), \(\mathit{IndependentDirectorRatio}\), or \(\mathit{IsChangeFirm}\) missing</td><td class="num">1,667,310</td><td class="num">544</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
+      <tr><td>\(\mathit{Big4}\) missing on either side</td><td class="num">1,666,766</td><td class="num">0</td><td class="num">1,666,766</td><td class="num">123,871</td></tr>
+      <tr><td>\(\mathit{AuditorTenure}\) missing on either side</td><td class="num">1,666,766</td><td class="num">424</td><td class="num">1,666,342</td><td class="num">123,866</td></tr>
+      <tr><td>\(\mathit{LnAuditFee}\) missing on either side</td><td class="num">1,666,342</td><td class="num">3,899</td><td class="num">1,662,443</td><td class="num">123,503</td></tr>
+      <tr><td>\(\mathit{Dual}\) missing on either side</td><td class="num">1,662,443</td><td class="num">56,256</td><td class="num">1,606,187</td><td class="num">120,202</td></tr>
+      <tr><td>\(\mathit{Growth}\) missing on either side</td><td class="num">1,606,187</td><td class="num">139,158</td><td class="num">1,467,029</td><td class="num">109,012</td></tr>
       <tr><td>Eight diffusion channels merged</td><td class="num">1,467,029</td><td class="num">0</td><td class="num">1,467,029</td><td class="num">109,012</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: GI is missing when total green-disclosure count is 0. Of the 384,300 pairs dropped for missing GI, GI is missing only for i in 79,818 pairs, only for j in 281,008 pairs, and for both firms in 23,474 pairs. FirmAge = −1 is treated as missing. Growth requires a positive lagged operating revenue from the previous calendar year.</p>
+  <p class="notes">Notes: \(\mathit{GI}\) is missing when total green-disclosure count is 0. Of the 384,300 pairs dropped for missing \(\mathit{GI}\), \(\mathit{GI}\) is missing only for i in 79,818 pairs, only for j in 281,008 pairs, and for both firms in 23,474 pairs. \(\mathit{FirmAge}=-1\) is treated as missing. \(\mathit{Growth}\) requires a positive lagged operating revenue from the previous calendar year.</p>
   </div>
   <p>The regression sample has 1,467,029 pair-years, 4,604 firms, 15,380 firm-years, 47 industries, and 187 industry-year cells. One firm-year, 002023 in 2021 and industry C43 (金属制品、机械和设备修理业), does not enter any retained pair. Each retained industry-year pair is one observation. The same unordered firm pair can appear in more than one year, so the regression sample is a pair-year panel.</p>
   <div class="keep">
@@ -212,7 +218,7 @@
   </div>
 
   <h3>Industry and audit-firm profile</h3>
-  <p>C39 (计算机、通信和其他电子设备制造业) accounts for 602,352 pairs, 29.36% of the pair file. SameAF in C39 (计算机、通信和其他电子设备制造业) is 7.95%. The next largest industries by pair count are I (信息传输、软件和信息技术服务业; 269,761 pairs, 13.15%) and C26 (化学原料和化学制品制造业; 194,905 pairs, 9.50%).</p>
+  <p>C39 (计算机、通信和其他电子设备制造业) accounts for 602,352 pairs, 29.36% of the pair file. \(\mathit{SameAF}\) in C39 (计算机、通信和其他电子设备制造业) is 7.95%. The next largest industries by pair count are I (信息传输、软件和信息技术服务业; 269,761 pairs, 13.15%) and C26 (化学原料和化学制品制造业; 194,905 pairs, 9.50%).</p>
   <p>Same-auditor pairs are concentrated in a few large domestic firms. The five firms below account for 127,169 of the 153,692 same-auditor pairs (82.74%).</p>
   <div class="keep">
   <table class="firms">
@@ -240,10 +246,10 @@
   <h2>2. Same-auditor measures and descriptives</h2>
 
   <h3>Definitions</h3>
-  <p><code>SameAF</code> equals 1 when the two firms share a cleaned domestic audit firm in that year, and 0 otherwise. It is defined on all 2,051,610 pairs.</p>
-  <p>Switch variables require both firms to have a record in the previous year. <code>ChgCo</code> equals 1 when the pair moves from different firms to the same firm. <code>BreakCo</code> equals 1 when the pair moves from the same firm to different firms. <code>ChgCo_FromDiff</code> is defined only on pairs that had different auditors in the previous year. These three variables are empty in 2021.</p>
-  <p>Big 4 and domestic Top 10 indicators, and the signing-auditor overlap measures, are defined on same-auditor pairs. <code>AnySharedAud</code> equals 1 when the two engagement teams share at least one signing auditor. <code>SameAud</code> equals 1 when the two teams are identical. Nineteen same-auditor pairs have a missing signing-auditor field and have no overlap measures.</p>
-  <p>SameAF records a shared audit firm. Shared signing auditors are a separate measure: among same-auditor pairs with non-missing signing auditors, 1.53% share at least one signing auditor, and 0.18% have identical teams.</p>
+  <p>\(\mathit{SameAF}\) equals 1 when the two firms share a cleaned domestic audit firm in that year, and 0 otherwise. It is defined on all 2,051,610 pairs.</p>
+  <p>Switch variables require both firms to have a record in the previous year. \(\mathit{ChgCo}\) equals 1 when the pair moves from different firms to the same firm. \(\mathit{BreakCo}\) equals 1 when the pair moves from the same firm to different firms. \(\mathit{ChgCo\_FromDiff}\) is defined only on pairs that had different auditors in the previous year. These three variables are empty in 2021.</p>
+  <p>Big 4 and domestic Top 10 indicators, and the signing-auditor overlap measures, are defined on same-auditor pairs. \(\mathit{AnySharedAud}\) equals 1 when the two engagement teams share at least one signing auditor. \(\mathit{SameAud}\) equals 1 when the two teams are identical. Nineteen same-auditor pairs have a missing signing-auditor field and have no overlap measures.</p>
+  <p>\(\mathit{SameAF}\) records a shared audit firm. Shared signing auditors are a separate measure: among same-auditor pairs with non-missing signing auditors, 1.53% share at least one signing auditor, and 0.18% have identical teams.</p>
 
   <h3>Pair-level descriptives</h3>
   <div class="keep">
@@ -258,17 +264,17 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>SameAF</td><td>All industry-year pairs</td><td class="num">2,051,610</td><td class="num">153,692</td><td class="num">7.49%</td></tr>
-      <tr><td>ChgCo</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,503</td><td class="num">1.37%</td></tr>
-      <tr><td>ChgCo_FromDiff</td><td>Previous-year different-auditor pairs</td><td class="num">1,315,447</td><td class="num">19,503</td><td class="num">1.48%</td></tr>
-      <tr><td>BreakCo</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,039</td><td class="num">1.34%</td></tr>
-      <tr><td>SameBig4</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">2,415</td><td class="num">1.57%</td></tr>
-      <tr><td>SameBig10</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">133,335</td><td class="num">86.75%</td></tr>
-      <tr><td>AnySharedAud</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">2,356</td><td class="num">1.53%</td></tr>
-      <tr><td>SameAud</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">275</td><td class="num">0.18%</td></tr>
+      <tr><td>\(\mathit{SameAF}\)</td><td>All industry-year pairs</td><td class="num">2,051,610</td><td class="num">153,692</td><td class="num">7.49%</td></tr>
+      <tr><td>\(\mathit{ChgCo}\)</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,503</td><td class="num">1.37%</td></tr>
+      <tr><td>\(\mathit{ChgCo\_FromDiff}\)</td><td>Previous-year different-auditor pairs</td><td class="num">1,315,447</td><td class="num">19,503</td><td class="num">1.48%</td></tr>
+      <tr><td>\(\mathit{BreakCo}\)</td><td>Both firms observed in the previous year</td><td class="num">1,420,627</td><td class="num">19,039</td><td class="num">1.34%</td></tr>
+      <tr><td>\(\mathit{SameBig4}\)</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">2,415</td><td class="num">1.57%</td></tr>
+      <tr><td>\(\mathit{SameBig10}\)</td><td>Same-auditor pairs</td><td class="num">153,692</td><td class="num">133,335</td><td class="num">86.75%</td></tr>
+      <tr><td>\(\mathit{AnySharedAud}\)</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">2,356</td><td class="num">1.53%</td></tr>
+      <tr><td>\(\mathit{SameAud}\)</td><td>Same-auditor pairs with signing auditors</td><td class="num">153,673</td><td class="num">275</td><td class="num">0.18%</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: Means are pair-level shares. SameBig4 and later rows use the same-auditor subsample. Signing-auditor similarity means are SimRt = 0.0042 and SimJaccard = 0.0061 on 153,673 pairs.</p>
+  <p class="notes">Notes: Means are pair-level shares. \(\mathit{SameBig4}\) and later rows use the same-auditor subsample. Signing-auditor similarity means are \(\mathit{SimRt}\) = 0.0042 and \(\mathit{SimJaccard}\) = 0.0061 on 153,673 pairs.</p>
   </div>
 
   <div class="keep">
@@ -276,12 +282,12 @@
     <thead>
       <tr>
         <th>Year</th>
-        <th class="num">SameAF</th>
-        <th class="num">ChgCo</th>
-        <th class="num">SameBig4</th>
-        <th class="num">SameBig10</th>
-        <th class="num">AnySharedAud</th>
-        <th class="num">SameAud</th>
+        <th class="num">\(\mathit{SameAF}\)</th>
+        <th class="num">\(\mathit{ChgCo}\)</th>
+        <th class="num">\(\mathit{SameBig4}\)</th>
+        <th class="num">\(\mathit{SameBig10}\)</th>
+        <th class="num">\(\mathit{AnySharedAud}\)</th>
+        <th class="num">\(\mathit{SameAud}\)</th>
       </tr>
     </thead>
     <tbody>
@@ -291,7 +297,7 @@
       <tr><td>2024</td><td class="num">7.83%</td><td class="num">2.22%</td><td class="num">1.44%</td><td class="num">89.65%</td><td class="num">1.48%</td><td class="num">0.14%</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: SameBig4 and later columns are means on that year’s same-auditor pairs. 2024 has 19 fewer signing-auditor observations than same-auditor pairs. ChgCo is empty in 2021 because there is no 2020 pair file in this sample.</p>
+  <p class="notes">Notes: \(\mathit{SameBig4}\) and later columns are means on that year’s same-auditor pairs. 2024 has 19 fewer signing-auditor observations than same-auditor pairs. \(\mathit{ChgCo}\) is empty in 2021 because there is no 2020 pair file in this sample.</p>
   </div>
   <p>The share of pairs that switch onto the same auditor rises from 0.81% in 2022 to 2.22% in 2024. Domestic Top 10 pairs are 86.75% of same-auditor pairs over the four years.</p>
 
@@ -305,25 +311,25 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>SameGroup</td><td>Same non-empty ultimate controller, excluding SASAC names</td></tr>
-      <tr><td>SameBlockholder</td><td>Share at least one holder with ownership of at least 5%, excluding HKSCC</td></tr>
-      <tr><td>SameProvince</td><td>Same registered province</td></tr>
-      <tr><td>SameCity</td><td>Same registered city</td></tr>
-      <tr><td>SameOfficeZip4</td><td>Any office postcode pair shares the first four digits</td></tr>
-      <tr><td>BoardInterlock</td><td>Share at least one director or executive; supervisors excluded</td></tr>
-      <tr><td>SameIndepDir</td><td>The same person is an independent director on one side and a director or executive on the other</td></tr>
-      <tr><td>SupplyChainLink</td><td>One firm lists the other as a listed top-five customer or supplier</td></tr>
-      <tr><td>BothInquired</td><td>Both firms received an annual-report inquiry letter in the current or previous year</td></tr>
+      <tr><td>\(\mathit{SameGroup}\)</td><td>Same non-empty ultimate controller, excluding SASAC names</td></tr>
+      <tr><td>\(\mathit{SameBlockholder}\)</td><td>Share at least one holder with ownership of at least 5%, excluding HKSCC</td></tr>
+      <tr><td>\(\mathit{SameProvince}\)</td><td>Same registered province</td></tr>
+      <tr><td>\(\mathit{SameCity}\)</td><td>Same registered city</td></tr>
+      <tr><td>\(\mathit{SameOfficeZip4}\)</td><td>Any office postcode pair shares the first four digits</td></tr>
+      <tr><td>\(\mathit{BoardInterlock}\)</td><td>Share at least one director or executive; supervisors excluded</td></tr>
+      <tr><td>\(\mathit{SameIndepDir}\)</td><td>The same person is an independent director on one side and a director or executive on the other</td></tr>
+      <tr><td>\(\mathit{SupplyChainLink}\)</td><td>One firm lists the other as a listed top-five customer or supplier</td></tr>
+      <tr><td>\(\mathit{BothInquired}\)</td><td>Both firms received an annual-report inquiry letter in the current or previous year</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: Source tables are year-end shareholder, controller, listing, director, supply-chain, and inquiry files. SupplyChainLink requires the counterpart to be a listed firm with a disclosed security code.</p>
+  <p class="notes">Notes: Source tables are year-end shareholder, controller, listing, director, supply-chain, and inquiry files. \(\mathit{SupplyChainLink}\) requires the counterpart to be a listed firm with a disclosed security code.</p>
 
   <div class="keep">
   <table>
     <thead>
       <tr>
         <th>Channel</th>
-        <th class="num">Phi with SameAF</th>
+        <th class="num">Phi with \(\mathit{SameAF}\)</th>
         <th class="num">Same-auditor share</th>
         <th class="num">Other-pair share</th>
         <th class="num">Clustered coefficient</th>
@@ -332,44 +338,48 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>SameProvince</td><td class="num">0.0643</td><td class="num">19.77%</td><td class="num">11.74%</td><td class="num">0.0771</td><td class="num">14.60</td><td class="num">1.59</td></tr>
-      <tr><td>SameCity</td><td class="num">0.0331</td><td class="num">7.45%</td><td class="num">4.73%</td><td class="num">0.0269</td><td class="num">9.75</td><td class="num">2.08</td></tr>
-      <tr><td>SameGroup</td><td class="num">0.0297</td><td class="num">0.28%</td><td class="num">0.03%</td><td class="num">0.0025</td><td class="num">4.49</td><td class="num">1.06</td></tr>
-      <tr><td>SameOfficeZip4</td><td class="num">0.0220</td><td class="num">3.86%</td><td class="num">2.53%</td><td class="num">0.0135</td><td class="num">8.00</td><td class="num">1.51</td></tr>
-      <tr><td>BoardInterlock</td><td class="num">0.0154</td><td class="num">0.52%</td><td class="num">0.23%</td><td class="num">0.0030</td><td class="num">7.32</td><td class="num">3.96</td></tr>
-      <tr><td>SameBlockholder</td><td class="num">0.0126</td><td class="num">0.20%</td><td class="num">0.07%</td><td class="num">0.0014</td><td class="num">4.40</td><td class="num">1.11</td></tr>
-      <tr><td>SameIndepDir</td><td class="num">0.0078</td><td class="num">0.30%</td><td class="num">0.17%</td><td class="num">0.0013</td><td class="num">4.72</td><td class="num">3.84</td></tr>
-      <tr><td>SupplyChainLink</td><td class="num">0.0009</td><td class="num">0.01%</td><td class="num">0.01%</td><td class="num">0.0000</td><td class="num">0.81</td><td class="num">1.00</td></tr>
-      <tr><td>BothInquired</td><td class="num">−0.0083</td><td class="num">0.96%</td><td class="num">1.31%</td><td class="num">−0.0035</td><td class="num">−5.28</td><td class="num">1.00</td></tr>
+      <tr><td>\(\mathit{SameProvince}\)</td><td class="num">0.0643</td><td class="num">19.77%</td><td class="num">11.74%</td><td class="num">0.0771</td><td class="num">14.60</td><td class="num">1.59</td></tr>
+      <tr><td>\(\mathit{SameCity}\)</td><td class="num">0.0331</td><td class="num">7.45%</td><td class="num">4.73%</td><td class="num">0.0269</td><td class="num">9.75</td><td class="num">2.08</td></tr>
+      <tr><td>\(\mathit{SameGroup}\)</td><td class="num">0.0297</td><td class="num">0.28%</td><td class="num">0.03%</td><td class="num">0.0025</td><td class="num">4.49</td><td class="num">1.06</td></tr>
+      <tr><td>\(\mathit{SameOfficeZip4}\)</td><td class="num">0.0220</td><td class="num">3.86%</td><td class="num">2.53%</td><td class="num">0.0135</td><td class="num">8.00</td><td class="num">1.51</td></tr>
+      <tr><td>\(\mathit{BoardInterlock}\)</td><td class="num">0.0154</td><td class="num">0.52%</td><td class="num">0.23%</td><td class="num">0.0030</td><td class="num">7.32</td><td class="num">3.96</td></tr>
+      <tr><td>\(\mathit{SameBlockholder}\)</td><td class="num">0.0126</td><td class="num">0.20%</td><td class="num">0.07%</td><td class="num">0.0014</td><td class="num">4.40</td><td class="num">1.11</td></tr>
+      <tr><td>\(\mathit{SameIndepDir}\)</td><td class="num">0.0078</td><td class="num">0.30%</td><td class="num">0.17%</td><td class="num">0.0013</td><td class="num">4.72</td><td class="num">3.84</td></tr>
+      <tr><td>\(\mathit{SupplyChainLink}\)</td><td class="num">0.0009</td><td class="num">0.01%</td><td class="num">0.01%</td><td class="num">0.0000</td><td class="num">0.81</td><td class="num">1.00</td></tr>
+      <tr><td>\(\mathit{BothInquired}\)</td><td class="num">−0.0083</td><td class="num">0.96%</td><td class="num">1.31%</td><td class="num">−0.0035</td><td class="num">−5.28</td><td class="num">1.00</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: Shares use 153,692 same-auditor pairs and 1,897,918 other pairs. The clustered coefficient is from a regression of the channel on SameAF after removing industry-year means. Standard errors are two-way clustered by the two firms. VIF is from a regression that includes SameAF and all nine channels.</p>
+  <p class="notes">Notes: Shares use 153,692 same-auditor pairs and 1,897,918 other pairs. The clustered coefficient is from a regression of the channel on \(\mathit{SameAF}\) after removing industry-year means. Standard errors are two-way clustered by the two firms. VIF is from a regression that includes \(\mathit{SameAF}\) and all nine channels.</p>
   </div>
-  <p>Same-province is the most common overlap: 19.77% of same-auditor pairs share a registered province, compared with 11.74% of other pairs. When all nine channels enter the industry-year demeaned regression, the VIF of SameAF is 1.01. BoardInterlock and SameIndepDir have Phi 0.85. The disclosure regressions keep BoardInterlock and drop SameIndepDir, so eight channels enter. SupplyChainLink covers 211 pairs in the full pair file, of which 21 are same-auditor pairs. In the regression sample it covers 156 pairs.</p>
+  <p>Same-province is the most common overlap: 19.77% of same-auditor pairs share a registered province, compared with 11.74% of other pairs. When all nine channels enter the industry-year demeaned regression, the VIF of \(\mathit{SameAF}\) is 1.01. \(\mathit{BoardInterlock}\) and \(\mathit{SameIndepDir}\) have Phi 0.85. The disclosure regressions keep \(\mathit{BoardInterlock}\) and drop \(\mathit{SameIndepDir}\), so eight channels enter. \(\mathit{SupplyChainLink}\) covers 211 pairs in the full pair file, of which 21 are same-auditor pairs. In the regression sample it covers 156 pairs.</p>
 
   <h2>4. Disclosure measures and distributions</h2>
 
-  <h3>GI and the GI gap</h3>
-  <p>The firm-year substantive count is <code>X_实质性披露</code>. The symbolic count is <code>Y_象征性披露</code>. Total green-disclosure count equals the sum of the two. GI is the substantive share of that total. GI is defined only when the total count is greater than 0. In the 18,077 firm-year panel, 1,594 firm-years have a total count of 0 and a missing GI.</p>
-  <p>The pair outcome is <code>AbsGI = |GI_i − GI_j|</code>. The symbolic-share gap equals AbsGI, because the symbolic share is 1 − GI. AbsGI measures a difference in disclosure mix. It does not measure a difference in disclosure counts.</p>
-  <p>On the 15,380 firm-years that enter the regression pairs, GI has mean 0.207, median 0.192, and standard deviation 0.188. GI equals 0 on 30.9% of those firm-years. On the 1,467,029 pairs, AbsGI has mean 0.188, median 0.162, and standard deviation 0.154. AbsGI equals 0 on 12.2% of pairs.</p>
+  <h3>\(\mathit{GI}\) and the \(\mathit{GI}\) gap</h3>
+  <p>The firm-year substantive count is <code>X_实质性披露</code>. The symbolic count is <code>Y_象征性披露</code>. Total green-disclosure count equals the sum of the two. \(\mathit{GI}\) is the substantive share of that total. \(\mathit{GI}\) is defined only when the total count is greater than 0. In the 18,077 firm-year panel, 1,594 firm-years have a total count of 0 and a missing \(\mathit{GI}\).</p>
+  <p>The pair outcome is:</p>
+  <div class="formula">\[
+  \mathit{AbsGI}=\lvert GI_i-GI_j\rvert
+  \]</div>
+  <p>The symbolic-share gap equals \(\mathit{AbsGI}\), because the symbolic share is \(1-GI\). \(\mathit{AbsGI}\) measures a difference in disclosure mix. It does not measure a difference in disclosure counts.</p>
+  <p>On the 15,380 firm-years that enter the regression pairs, \(\mathit{GI}\) has mean 0.207, median 0.192, and standard deviation 0.188. \(\mathit{GI}\) equals 0 on 30.9% of those firm-years. On the 1,467,029 pairs, \(\mathit{AbsGI}\) has mean 0.188, median 0.162, and standard deviation 0.154. \(\mathit{AbsGI}\) equals 0 on 12.2% of pairs.</p>
 
   <figure>
-    <img src="../../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_distribution.png" alt="GI and AbsGI distributions">
-    <figcaption>Figure 1. Firm-year GI and pair AbsGI on the regression sample. Left: 15,380 firm-years. Right: 1,467,029 pairs. Bin width 0.02. Solid line: mean. Dashed line: median.</figcaption>
+    <img src="../../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_distribution.png" alt="\(\mathit{GI}\) and \(\mathit{AbsGI}\) distributions">
+    <figcaption>Figure 1. Firm-year \(\mathit{GI}\) and pair \(\mathit{AbsGI}\) on the regression sample. Left: 15,380 firm-years. Right: 1,467,029 pairs. Bin width 0.02. Solid line: mean. Dashed line: median.</figcaption>
   </figure>
-  <p>Most firm-year GI values sit near zero or in a middle band below 0.6. Pair gaps pile up near zero and then decline.</p>
+  <p>Most firm-year \(\mathit{GI}\) values sit near zero or in a middle band below 0.6. Pair gaps pile up near zero and then decline.</p>
 
   <figure>
-    <img src="../../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_zscore_distribution.png" alt="Industry z-score distributions of GI and AbsGI">
-    <figcaption>Figure 2. Industry z-scores of firm-year GI and pair AbsGI. Industry means and standard deviations pool 2021–2024 within ExpertiseIndustryCode. Bin width 0.20.</figcaption>
+    <img src="../../Y variable+regression/GI绝对差回归/outputs/figures/gi_and_absdiff_zscore_distribution.png" alt="Industry z-score distributions of \(\mathit{GI}\) and \(\mathit{AbsGI}\)">
+    <figcaption>Figure 2. Industry z-scores of firm-year \(\mathit{GI}\) and pair \(\mathit{AbsGI}\). Industry means and standard deviations pool 2021–2024 within ExpertiseIndustryCode. Bin width 0.20.</figcaption>
   </figure>
-  <p>After the industry z-score, both distributions are centered at 0. The AbsGI z-score has median −0.189.</p>
+  <p>After the industry z-score, both distributions are centered at 0. The \(\mathit{AbsGI}\) z-score has median −0.189.</p>
 
   <h3>Count gaps</h3>
   <p>Count outcomes use the same 1,467,029 pairs. Standardization uses the 15,380 firm-years that appear in those pairs, with each firm-year counted once. Within each industry, the firm-year count is centered and divided by the industry standard deviation. The pair outcome is the absolute difference of the two z-scores. Because the industry mean cancels, this gap equals the raw count gap divided by the industry firm-year standard deviation.</p>
-  <p>Four count gaps are used: <code>AbsZ_X</code> and <code>AbsZ_Y</code> from raw counts, and <code>AbsZ_logX</code> and <code>AbsZ_logY</code> from <code>log(1+count)</code>. A gap of 0 means the two firms have the same count. AbsZ_X equals 0 on 13.0% of pairs. AbsZ_Y equals 0 on 2.0% of pairs.</p>
-  <p>Raw-count gaps: AbsZ_X has mean 0.890, median 0.526, and standard deviation 1.110; 0.50% of pairs exceed 6. AbsZ_Y has mean 0.954, median 0.635, and standard deviation 1.051; 0.49% of pairs exceed 6. Log-count gaps: AbsZ_logX has mean 1.099, median 0.951, and standard deviation 0.885. AbsZ_logY has mean 1.131, median 0.968, and standard deviation 0.842.</p>
+  <p>Four count gaps are used: \(\mathit{AbsZ\_X}\) and \(\mathit{AbsZ\_Y}\) from raw counts, and \(\mathit{AbsZ\_logX}\) and \(\mathit{AbsZ\_logY}\) from \(\log(1+\mathit{count})\). A gap of 0 means the two firms have the same count. \(\mathit{AbsZ\_X}\) equals 0 on 13.0% of pairs. \(\mathit{AbsZ\_Y}\) equals 0 on 2.0% of pairs.</p>
+  <p>Raw-count gaps: \(\mathit{AbsZ\_X}\) has mean 0.890, median 0.526, and standard deviation 1.110; 0.50% of pairs exceed 6. \(\mathit{AbsZ\_Y}\) has mean 0.954, median 0.635, and standard deviation 1.051; 0.49% of pairs exceed 6. Log-count gaps: \(\mathit{AbsZ\_logX}\) has mean 1.099, median 0.951, and standard deviation 0.885. \(\mathit{AbsZ\_logY}\) has mean 1.131, median 0.968, and standard deviation 0.842.</p>
 
   <figure>
     <img src="../../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_abs_z_distribution.png" alt="Raw count standardized absolute gaps">
@@ -379,16 +389,20 @@
 
   <figure>
     <img src="../../Y variable+regression/两类披露数量标准化的绝对值差/outputs/figures/count_log_abs_z_distribution.png" alt="Log count standardized absolute gaps">
-    <figcaption>Figure 4. Standardized absolute gaps after log(1+count). Left: substantive counts. Right: symbolic counts. Sample: 1,467,029 pairs. Bin width 0.10. Values above 4 are omitted from the bars and reported in the figure title.</figcaption>
+    <figcaption>Figure 4. Standardized absolute gaps after \(\log(1+\mathit{count})\). Left: substantive counts. Right: symbolic counts. Sample: 1,467,029 pairs. Bin width 0.10. Values above 4 are omitted from the bars and reported in the figure title.</figcaption>
   </figure>
   <p>The log transformation reduces the right tail. The two log-count gaps have similar means, 1.099 and 1.131.</p>
 
   <h3>Geometric distance</h3>
   <p>Each firm-year is a point in the plane of substantive and symbolic z-scores. The geometric distance is the straight-line length between the two points in a pair:</p>
-  <p><code>DistZ = sqrt(AbsZ_X² + AbsZ_Y²)</code><br>
-     <code>DistZ_log = sqrt(AbsZ_logX² + AbsZ_logY²)</code></p>
-  <p>DistZ equals 0 only when both counts match. That occurs on 18,640 pairs, 1.3% of the sample. Distance measures joint count similarity. It combines the two disclosure types into one length.</p>
-  <p>DistZ has mean 1.407, median 0.993, and standard deviation 1.436; 0.88% of pairs exceed 7. DistZ_log has mean 1.670, median 1.485, and standard deviation 1.091; 0.93% of pairs exceed 4.5.</p>
+  <div class="formula">\[
+  \mathit{DistZ}=\sqrt{\mathit{AbsZ\_X}^{2}+\mathit{AbsZ\_Y}^{2}}
+  \]</div>
+  <div class="formula">\[
+  \mathit{DistZ\_log}=\sqrt{\mathit{AbsZ\_logX}^{2}+\mathit{AbsZ\_logY}^{2}}
+  \]</div>
+  <p>\(\mathit{DistZ}\) equals 0 only when both counts match. That occurs on 18,640 pairs, 1.3% of the sample. Distance measures joint count similarity. It combines the two disclosure types into one length.</p>
+  <p>\(\mathit{DistZ}\) has mean 1.407, median 0.993, and standard deviation 1.436; 0.88% of pairs exceed 7. \(\mathit{DistZ\_log}\) has mean 1.670, median 1.485, and standard deviation 1.091; 0.93% of pairs exceed 4.5.</p>
 
   <div class="figrow">
     <figure class="single">
@@ -402,16 +416,24 @@
   </div>
   <p>The raw-count distance has a long right tail. The mean, 1.407, lies above the median, 0.993. The log-count distance is more evenly spread. The mean is 1.670 and the median is 1.485.</p>
 
-  <h2>5. Associations between SameAF and disclosure gaps</h2>
-  <p>All regressions use the 1,467,029 pair-year sample, with industry fixed effects and year fixed effects. The first specification includes SameAF only. The second adds 28 pair controls and 8 diffusion channels. Continuous firm-year controls are winsorized at the 1st and 99th percentiles, then converted to the pair minimum and the pair absolute difference. The 14 control variables are Size, Lev, ROA, CFO, Growth, FirmAge, SOE, Dual, BoardSize, IndependentDirectorRatio, Big4, LnAuditFee, AuditorTenure, and IsChangeFirm.</p>
-  <p>The SameAF coefficient is the gap for same-auditor pairs minus the gap for other pairs. A positive coefficient means same-auditor pairs are farther apart on that outcome. Point estimates are the same under every standard-error calculation. The tables report four standard errors: the earlier two-way cluster by the two firm columns, classical OLS, a panel-corrected two-way cluster, and a dyadic cluster. Dyadic clustering is the main uncertainty measure. In the tables, standard errors are in parentheses and two-sided p-values are in brackets.</p>
+  <h2>5. Associations between \(\mathit{SameAF}\) and disclosure gaps</h2>
+  <p>All regressions use the 1,467,029 pair-year sample, with industry fixed effects and year fixed effects. The first specification includes \(\mathit{SameAF}\) only. The second adds 28 pair controls and 8 diffusion channels. Continuous firm-year controls are winsorized at the 1st and 99th percentiles, then converted to the pair minimum and the pair absolute difference. The 14 control variables are \(\mathit{Size}\), \(\mathit{Lev}\), \(\mathit{ROA}\), \(\mathit{CFO}\), \(\mathit{Growth}\), \(\mathit{FirmAge}\), \(\mathit{SOE}\), \(\mathit{Dual}\), \(\mathit{BoardSize}\), \(\mathit{IndependentDirectorRatio}\), \(\mathit{Big4}\), \(\mathit{LnAuditFee}\), \(\mathit{AuditorTenure}\), and \(\mathit{IsChangeFirm}\).</p>
+  <p>The \(\mathit{SameAF}\) coefficient is the gap for same-auditor pairs minus the gap for other pairs. A positive coefficient means same-auditor pairs are farther apart on that outcome. Point estimates are the same under every standard-error calculation. The tables report four standard errors: the earlier two-way cluster by the two firm columns, classical OLS, a panel-corrected two-way cluster, and a dyadic cluster. Dyadic clustering is the main uncertainty measure. In the tables, standard errors are in parentheses. Stars follow the standard error on that row: * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01. Pair minima, pair differences, and diffusion channels enter the full-control columns, but their coefficients are not listed.</p>
 
   <h3>Earlier two-way clustered standard errors</h3>
-  <p>Let X be the demeaned design matrix and e the residual vector. The score of pair-year r is s<sub>r</sub> = x<sub>r</sub> e<sub>r</sub>. Clustering is on the two firm columns, <code>证券代码_i</code> and <code>证券代码_j</code>. The earlier calculation treats the intersection of those two clusters as a single row:</p>
-  <p class="formula">S<sub>i</sub> = [G<sub>i</sub> / (G<sub>i</sub> − 1)] Σ<sub>g</sub> (Σ<sub>r ∈ g</sub> s<sub>r</sub>) (Σ<sub>r ∈ g</sub> s<sub>r</sub>)′</p>
-  <p class="formula">S<sub>j</sub> = [G<sub>j</sub> / (G<sub>j</sub> − 1)] Σ<sub>h</sub> (Σ<sub>r ∈ h</sub> s<sub>r</sub>) (Σ<sub>r ∈ h</sub> s<sub>r</sub>)′</p>
-  <p class="formula">S<sub>row</sub> = [N / (N − 1)] Σ<sub>r</sub> s<sub>r</sub> s<sub>r</sub>′</p>
-  <p class="formula">Var(β̂) = (X′X)<sup>−1</sup> (S<sub>i</sub> + S<sub>j</sub> − S<sub>row</sub>) (X′X)<sup>−1</sup></p>
+  <p>Let X be the demeaned design matrix and e the residual vector. The score of pair-year \(r\) is \(s_r=x_r e_r\). Clustering is on the two firm columns, <code>证券代码_i</code> and <code>证券代码_j</code>. The earlier calculation treats the intersection of those two clusters as a single row:</p>
+  <div class="formula">\[
+  S_i=\frac{G_i}{G_i-1}\sum_g\Bigl(\sum_{r\in g}s_r\Bigr)\Bigl(\sum_{r\in g}s_r\Bigr)'
+  \]</div>
+  <div class="formula">\[
+  S_j=\frac{G_j}{G_j-1}\sum_h\Bigl(\sum_{r\in h}s_r\Bigr)\Bigl(\sum_{r\in h}s_r\Bigr)'
+  \]</div>
+  <div class="formula">\[
+  S_{\mathrm{row}}=\frac{N}{N-1}\sum_r s_r s_r'
+  \]</div>
+  <div class="formula">\[
+  \mathrm{Var}(\hat\beta)=(X'X)^{-1}(S_i+S_j-S_{\mathrm{row}})(X'X)^{-1}
+  \]</div>
   <p>That row intersection is exact only when each unordered firm pair appears once. In this panel, 93.4% of rows come from pairs observed in more than one year.</p>
   <pre>scores = design * residual[:, None]
 
@@ -435,9 +457,13 @@ standard_error = np.sqrt(np.diag(variance))</pre>
 
   <h3>Panel-corrected two-way clustered standard errors</h3>
   <p>The panel correction keeps clustering on <code>证券代码_i</code> and <code>证券代码_j</code>. The intersection is the unordered firm pair across years. Scores are summed inside each pair before the intersection meat is formed.</p>
-  <p class="formula">S<sub>pair</sub> = [G<sub>pair</sub> / (G<sub>pair</sub> − 1)] Σ<sub>p</sub> (Σ<sub>r ∈ p</sub> s<sub>r</sub>) (Σ<sub>r ∈ p</sub> s<sub>r</sub>)′</p>
-  <p class="formula">Var(β̂) = (X′X)<sup>−1</sup> (S<sub>i</sub> + S<sub>j</sub> − S<sub>pair</sub>) (X′X)<sup>−1</sup></p>
-  <p>G<sub>pair</sub> is the number of unordered firm pairs, 526,801. The code below is the intersection step. S<sub>i</sub> and S<sub>j</sub> are the same as in the earlier two-way calculation.</p>
+  <div class="formula">\[
+  S_{\mathrm{pair}}=\frac{G_{\mathrm{pair}}}{G_{\mathrm{pair}}-1}\sum_p\Bigl(\sum_{r\in p}s_r\Bigr)\Bigl(\sum_{r\in p}s_r\Bigr)'
+  \]</div>
+  <div class="formula">\[
+  \mathrm{Var}(\hat\beta)=(X'X)^{-1}(S_i+S_j-S_{\mathrm{pair}})(X'X)^{-1}
+  \]</div>
+  <p>\(G_{\mathrm{pair}}\) is the number of unordered firm pairs, 526,801. The code below is the intersection step. \(S_i\) and \(S_j\) are the same as in the earlier two-way calculation.</p>
   <pre>pair_key = data["证券代码_i"].astype(str) + "_" + data["证券代码_j"].astype(str)
 pair_codes = pd.factorize(pair_key, sort=False)[0]
 n_pairs = int(pair_codes.max()) + 1
@@ -448,10 +474,14 @@ variance = xtx_inv @ (meat_i + meat_j - meat_pair) @ xtx_inv
 standard_error = np.sqrt(np.diag(variance))</pre>
 
   <h3>Dyadic clustered standard errors</h3>
-  <p>Dyadic clustering treats a firm as one node, whether that firm appears as i or as j. Any two pair-years that share a firm may have correlated residuals. Scores of every pair-year that contains firm n are summed into S<sub>n</sub>. Scores of every year of unordered pair p are summed into G<sub>p</sub>.</p>
-  <p class="formula">meat = Σ<sub>n</sub> S<sub>n</sub> S<sub>n</sub>′ − Σ<sub>p</sub> G<sub>p</sub> G<sub>p</sub>′</p>
-  <p class="formula">Var(β̂) = (X′X)<sup>−1</sup> meat (X′X)<sup>−1</sup></p>
-  <p>This is the Aronow–Samii–Assenova dyadic variance. It does not apply a G/(G−1) correction. The StatsPAI check uses the same demeaned design and residuals.</p>
+  <p>Dyadic clustering treats a firm as one node, whether that firm appears as i or as j. Any two pair-years that share a firm may have correlated residuals. Scores of every pair-year that contains firm \(n\) are summed into \(S_n\). Scores of every year of unordered pair \(p\) are summed into \(G_p\).</p>
+  <div class="formula">\[
+  \mathit{meat}=\sum_n S_n S_n'-\sum_p G_p G_p'
+  \]</div>
+  <div class="formula">\[
+  \mathrm{Var}(\hat\beta)=(X'X)^{-1}\mathit{meat}(X'X)^{-1}
+  \]</div>
+  <p>This is the Aronow–Samii–Assenova dyadic variance. It does not apply a \(G/(G-1)\) correction. The StatsPAI check uses the same demeaned design and residuals.</p>
   <pre>scores = design * residual[:, None]
 node_codes, nodes = pd.factorize(
     pd.concat([data["证券代码_i"], data["证券代码_j"]], ignore_index=True)
@@ -470,97 +500,227 @@ meat = node_sum.T @ node_sum - pair_sum.T @ pair_sum
 variance = xtx_inv @ meat @ xtx_inv
 standard_error = np.sqrt(np.diag(variance))</pre>
 
+  <h3>\(\mathit{GI}\) gap</h3>
+  <p>The \(\mathit{GI}\)-gap regressions use the 1,467,029 pair-year sample. The raw outcome is the absolute \(\mathit{GI}\) gap:</p>
+  <div class="formula">\[
+  \mathit{AbsGI}_{ijt}=\lvert GI_{it}-GI_{jt}\rvert
+  \]</div>
+  <p>The z-score outcome is the industry z-score of that gap. Industry means and standard deviations pool 2021–2024 within ExpertiseIndustryCode.</p>
+  <p>The full-control specification is:</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\gamma'\mathit{PairMin}_{ijt}+\delta'\mathit{PairAbs}_{ijt}+\theta'\mathit{Channels}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
+  <p>\(Y_{ijt}\) is \(\mathit{AbsGI}_{ijt}\) or its industry z-score. \(\mathit{SameAF}_{ijt}\) equals 1 when firms \(i\) and \(j\) share a cleaned domestic audit firm in year \(t\). \(\mathit{PairMin}_{ijt}\) contains the pair minimum of \(\mathit{Size}\), \(\mathit{Lev}\), \(\mathit{ROA}\), \(\mathit{CFO}\), \(\mathit{Growth}\), \(\mathit{FirmAge}\), \(\mathit{SOE}\), \(\mathit{Dual}\), \(\mathit{BoardSize}\), \(\mathit{IndependentDirectorRatio}\), \(\mathit{Big4}\), \(\mathit{LnAuditFee}\), \(\mathit{AuditorTenure}\), and \(\mathit{IsChangeFirm}\). \(\mathit{PairAbs}_{ijt}\) contains the pair absolute difference of the same 14 variables. Continuous firm-year controls are winsorized at the 1st and 99th percentiles before the pair minimum and the pair absolute difference are formed. \(\mathit{Channels}_{ijt}\) contains \(\mathit{SameProvince}\), \(\mathit{SameCity}\), \(\mathit{SameOfficeZip4}\), \(\mathit{SameGroup}\), \(\mathit{SameBlockholder}\), \(\mathit{BoardInterlock}\), \(\mathit{BothInquired}\), and \(\mathit{SupplyChainLink}\).</p>
+  <p>The \(\mathit{SameAF}\)-only specification drops \(\mathit{PairMin}\), \(\mathit{PairAbs}\), and \(\mathit{Channels}\):</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
+  <p>Industry and year fixed effects are absorbed by demeaning, so the tables do not report an intercept.</p>
   <div class="keep">
-  <h3>GI gap</h3>
   <table class="reg">
     <thead>
       <tr>
-        <th>Outcome</th>
-        <th>Specification</th>
-        <th class="num">SameAF</th>
-        <th class="num">Two-way cluster</th>
-        <th class="num">Classical OLS</th>
-        <th class="num">Panel two-way</th>
-        <th class="num">Dyadic</th>
+        <th></th>
+        <th class="num">(1)</th>
+        <th class="num">(2)</th>
+        <th class="num">(3)</th>
+        <th class="num">(4)</th>
+      </tr>
+      <tr>
+        <th></th>
+        <th class="num">\(\mathit{AbsGI}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsGI}\)<br>Full controls</th>
+        <th class="num">\(\mathit{AbsGI}\) z-score<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsGI}\) z-score<br>Full controls</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>AbsGI</td><td>SameAF only</td><td class="num">−0.000772</td><td class="num">(0.001410) [0.584]</td><td class="num">(0.000476) [0.105]</td><td class="num">(0.001335) [0.563]</td><td class="num">(0.001495) [0.606]</td></tr>
-      <tr><td>AbsGI</td><td>Full controls</td><td class="num">0.000070</td><td class="num">(0.001350) [0.959]</td><td class="num">(0.000479) [0.884]</td><td class="num">(0.001272) [0.956]</td><td class="num">(0.001423) [0.961]</td></tr>
-      <tr><td>AbsGI z-score</td><td>SameAF only</td><td class="num">−0.005117</td><td class="num">(0.009440) [0.588]</td><td class="num">(0.003150) [0.104]</td><td class="num">(0.008958) [0.568]</td><td class="num">(0.010053) [0.611]</td></tr>
-      <tr><td>AbsGI z-score</td><td>Full controls</td><td class="num">0.000574</td><td class="num">(0.009042) [0.949]</td><td class="num">(0.003171) [0.856]</td><td class="num">(0.008537) [0.946]</td><td class="num">(0.009583) [0.952]</td></tr>
+      <tr><td>\(\mathit{SameAF}\)</td><td class="num">−0.000772</td><td class="num">0.000070</td><td class="num">−0.005117</td><td class="num">0.000574</td></tr>
+      <tr><td>Two-way cluster</td><td class="num se">(0.001410)</td><td class="num se">(0.001350)</td><td class="num se">(0.009440)</td><td class="num se">(0.009042)</td></tr>
+      <tr><td>Classical OLS</td><td class="num se">(0.000476)</td><td class="num se">(0.000479)</td><td class="num se">(0.003150)</td><td class="num se">(0.003171)</td></tr>
+      <tr><td>Panel two-way</td><td class="num se">(0.001335)</td><td class="num se">(0.001272)</td><td class="num se">(0.008958)</td><td class="num se">(0.008537)</td></tr>
+      <tr><td>Dyadic</td><td class="num se">(0.001495)</td><td class="num se">(0.001423)</td><td class="num se">(0.010053)</td><td class="num se">(0.009583)</td></tr>
+      <tr class="foot"><td>Observations</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td></tr>
+      <tr class="foot"><td>Industry FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Year FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair minima</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair differences</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Diffusion channels</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: AbsGI is the absolute GI gap, on a 0–1 scale. The z-score version is the industry z-score of AbsGI. All models include industry and year fixed effects and use 1,467,029 pair-years. Full controls are 28 pair controls and 8 channels. Two-way cluster uses 证券代码_i and 证券代码_j with a row intersection. Panel two-way uses the same two columns and a pair intersection. Dyadic clustering treats each firm code as one node. Standard errors are in parentheses. Two-sided p-values are in brackets. None of these SameAF coefficients is distinguishable from zero at the 10% level under any of the four standard errors.</p>
+  <p class="notes">Notes: Columns (1) and (2) use \(\mathit{AbsGI}\), on a 0–1 scale. Columns (3) and (4) use the industry z-score of \(\mathit{AbsGI}\). All models include industry and year fixed effects and use 1,467,029 pair-years. \(\mathit{SameAF}\) reports four standard errors in parentheses. Two-way cluster uses 证券代码_i and 证券代码_j with a row intersection. Panel two-way uses the same two columns and a pair intersection. Dyadic clustering treats each firm code as one node. Pair minima and pair differences are the pair minimum and the pair absolute difference of the 14 controls: \(\mathit{Size}\), \(\mathit{Lev}\), \(\mathit{ROA}\), \(\mathit{CFO}\), \(\mathit{Growth}\), \(\mathit{FirmAge}\), \(\mathit{SOE}\), \(\mathit{Dual}\), \(\mathit{BoardSize}\), \(\mathit{IndependentDirectorRatio}\), \(\mathit{Big4}\), \(\mathit{LnAuditFee}\), \(\mathit{AuditorTenure}\), and \(\mathit{IsChangeFirm}\). Diffusion channels are \(\mathit{SameProvince}\), \(\mathit{SameCity}\), \(\mathit{SameOfficeZip4}\), \(\mathit{SameGroup}\), \(\mathit{SameBlockholder}\), \(\mathit{BoardInterlock}\), \(\mathit{BothInquired}\), and \(\mathit{SupplyChainLink}\). None of the \(\mathit{SameAF}\) coefficients is distinguishable from zero at the 10% level under any of the four standard errors.</p>
   </div>
-  <p>Same-auditor pairs and other pairs have GI gaps of similar size. Adding controls moves the AbsGI coefficient from −0.000772 to 0.000070. The dyadic standard error on the full-control AbsGI coefficient is 0.001423.</p>
+  <p>Same-auditor pairs and other pairs have \(\mathit{GI}\) gaps of similar size. Adding controls moves the \(\mathit{AbsGI}\) coefficient from −0.000772 to 0.000070. The dyadic standard error on the full-control \(\mathit{AbsGI}\) coefficient is 0.001423. The z-score columns show the same pattern.</p>
 
-  <div class="keep">
   <h3>Count gaps</h3>
-  <table class="reg">
-    <thead>
-      <tr>
-        <th>Outcome</th>
-        <th>Specification</th>
-        <th class="num">SameAF</th>
-        <th class="num">Two-way cluster</th>
-        <th class="num">Classical OLS</th>
-        <th class="num">Panel two-way</th>
-        <th class="num">Dyadic</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>AbsZ_X</td><td>SameAF only</td><td class="num">0.000514</td><td class="num">(0.014267) [0.971]</td><td class="num">(0.003470) [0.882]</td><td class="num">(0.013847) [0.970]</td><td class="num">(0.015887) [0.974]</td></tr>
-      <tr><td>AbsZ_X</td><td>Full controls</td><td class="num">0.005818</td><td class="num">(0.012849) [0.651]</td><td class="num">(0.003406) [0.088]</td><td class="num">(0.012422) [0.640]</td><td class="num">(0.014387) [0.686]</td></tr>
-      <tr><td>AbsZ_Y</td><td>SameAF only</td><td class="num">0.010213</td><td class="num">(0.013092) [0.435]</td><td class="num">(0.003295) [0.002]</td><td class="num">(0.012675) [0.420]</td><td class="num">(0.014198) [0.472]</td></tr>
-      <tr><td>AbsZ_Y</td><td>Full controls</td><td class="num">0.017332</td><td class="num">(0.011994) [0.148]</td><td class="num">(0.003265) [&lt;0.001]</td><td class="num">(0.011569) [0.134]</td><td class="num">(0.012870) [0.178]</td></tr>
-      <tr><td>AbsZ_logX</td><td>SameAF only</td><td class="num">−0.006420</td><td class="num">(0.007800) [0.410]</td><td class="num">(0.002784) [0.021]</td><td class="num">(0.007274) [0.377]</td><td class="num">(0.007888) [0.416]</td></tr>
-      <tr><td>AbsZ_logX</td><td>Full controls</td><td class="num">−0.000705</td><td class="num">(0.007413) [0.924]</td><td class="num">(0.002797) [0.801]</td><td class="num">(0.006862) [0.918]</td><td class="num">(0.007465) [0.925]</td></tr>
-      <tr><td>AbsZ_logY</td><td>SameAF only</td><td class="num">0.000013</td><td class="num">(0.008414) [0.999]</td><td class="num">(0.002649) [0.996]</td><td class="num">(0.007960) [0.999]</td><td class="num">(0.008785) [0.999]</td></tr>
-      <tr><td>AbsZ_logY</td><td>Full controls</td><td class="num">0.004787</td><td class="num">(0.008028) [0.551]</td><td class="num">(0.002661) [0.072]</td><td class="num">(0.007558) [0.527]</td><td class="num">(0.008308) [0.564]</td></tr>
-    </tbody>
-  </table>
-  <p class="notes">Notes: Outcomes are industry-standardized absolute count gaps. Units are industry firm-year standard deviations. All models include industry and year fixed effects and use 1,467,029 pair-years. Full controls are 28 pair controls and 8 channels. Standard errors are in parentheses. Two-sided p-values are in brackets. Under classical OLS, AbsZ_Y is distinguishable from zero in both specifications, AbsZ_X with full controls has p = 0.088, AbsZ_logX with SameAF only has p = 0.021, and AbsZ_logY with full controls has p = 0.072. Under two-way clustering, panel two-way clustering, and dyadic clustering, none of these SameAF coefficients is distinguishable from zero at the 10% level.</p>
-  </div>
-  <p>The raw substantive-count gap for same-auditor pairs is close to the gap for other pairs. The raw symbolic-count gap is larger for same-auditor pairs by 0.010 industry standard deviations with SameAF only, and by 0.017 with full controls. Those two symbolic-count estimates remain positive under dyadic clustering, with larger standard errors. The full-control AbsZ_Y coefficient has dyadic standard error 0.012870 and p = 0.178. After the log transformation, the SameAF coefficients move closer to zero, except for the negative log-substantive estimate in the SameAF-only specification.</p>
-
+  <p>The count-gap regressions use the same 1,467,029 pair-years and the same right-hand side. The four outcomes are industry-standardized absolute gaps in disclosure counts:</p>
+  <div class="formula">\[
+  \mathit{AbsZ\_X}_{ijt}=\lvert Z\_X_{it}-Z\_X_{jt}\rvert
+  \]</div>
+  <div class="formula">\[
+  \mathit{AbsZ\_Y}_{ijt}=\lvert Z\_Y_{it}-Z\_Y_{jt}\rvert
+  \]</div>
+  <div class="formula">\[
+  \mathit{AbsZ\_logX}_{ijt}=\lvert Z\_logX_{it}-Z\_logX_{jt}\rvert
+  \]</div>
+  <div class="formula">\[
+  \mathit{AbsZ\_logY}_{ijt}=\lvert Z\_logY_{it}-Z\_logY_{jt}\rvert
+  \]</div>
+  <p>\(Z\_X\) and \(Z\_Y\) are industry z-scores of the raw substantive and symbolic counts. \(Z\_logX\) and \(Z\_logY\) are industry z-scores of \(\log(1+\mathit{count})\). The full-control specification is:</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\gamma'\mathit{PairMin}_{ijt}+\delta'\mathit{PairAbs}_{ijt}+\theta'\mathit{Channels}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
+  <p>\(Y_{ijt}\) is one of the four count gaps. \(\mathit{PairMin}\), \(\mathit{PairAbs}\), and \(\mathit{Channels}\) are the same as in the \(\mathit{GI}\)-gap regressions. The \(\mathit{SameAF}\)-only specification is:</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
   <div class="keep">
-  <h3>Geometric distance</h3>
   <table class="reg">
     <thead>
       <tr>
-        <th>Outcome</th>
-        <th>Specification</th>
-        <th class="num">SameAF</th>
-        <th class="num">Two-way cluster</th>
-        <th class="num">Classical OLS</th>
-        <th class="num">Panel two-way</th>
-        <th class="num">Dyadic</th>
+        <th></th>
+        <th class="num">(1)</th>
+        <th class="num">(2)</th>
+        <th class="num">(3)</th>
+        <th class="num">(4)</th>
+      </tr>
+      <tr>
+        <th></th>
+        <th class="num">\(\mathit{AbsZ\_X}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsZ\_X}\)<br>Full controls</th>
+        <th class="num">\(\mathit{AbsZ\_Y}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsZ\_Y}\)<br>Full controls</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>DistZ</td><td>SameAF only</td><td class="num">0.007479</td><td class="num">(0.018372) [0.684]</td><td class="num">(0.004494) [0.096]</td><td class="num">(0.017800) [0.674]</td><td class="num">(0.020249) [0.712]</td></tr>
-      <tr><td>DistZ</td><td>Full controls</td><td class="num">0.016752</td><td class="num">(0.016544) [0.311]</td><td class="num">(0.004406) [&lt;0.001]</td><td class="num">(0.015967) [0.294]</td><td class="num">(0.018170) [0.357]</td></tr>
-      <tr><td>DistZ_log</td><td>SameAF only</td><td class="num">−0.004641</td><td class="num">(0.010288) [0.652]</td><td class="num">(0.003434) [0.177]</td><td class="num">(0.009653) [0.631]</td><td class="num">(0.010574) [0.661]</td></tr>
-      <tr><td>DistZ_log</td><td>Full controls</td><td class="num">0.003168</td><td class="num">(0.009776) [0.746]</td><td class="num">(0.003445) [0.358]</td><td class="num">(0.009116) [0.728]</td><td class="num">(0.009974) [0.751]</td></tr>
+      <tr><td>\(\mathit{SameAF}\)</td><td class="num">0.000514</td><td class="num">0.005818</td><td class="num">0.010213</td><td class="num">0.017332</td></tr>
+      <tr><td>Two-way cluster</td><td class="num se">(0.014267)</td><td class="num se">(0.012849)</td><td class="num se">(0.013092)</td><td class="num se">(0.011994)</td></tr>
+      <tr><td>Classical OLS</td><td class="num se">(0.003470)</td><td class="num se">(0.003406)*</td><td class="num se">(0.003295)***</td><td class="num se">(0.003265)***</td></tr>
+      <tr><td>Panel two-way</td><td class="num se">(0.013847)</td><td class="num se">(0.012422)</td><td class="num se">(0.012675)</td><td class="num se">(0.011569)</td></tr>
+      <tr><td>Dyadic</td><td class="num se">(0.015887)</td><td class="num se">(0.014387)</td><td class="num se">(0.014198)</td><td class="num se">(0.012870)</td></tr>
+      <tr class="foot"><td>Observations</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td></tr>
+      <tr class="foot"><td>Industry FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Year FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair minima</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair differences</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Diffusion channels</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
     </tbody>
   </table>
-  <p class="notes">Notes: DistZ is the Euclidean distance in the raw-count z-score plane. DistZ_log uses log(1+count) z-scores. Units are industry standard deviations of the underlying counts. All models include industry and year fixed effects and use 1,467,029 pair-years. Full controls are 28 pair controls and 8 channels. Standard errors are in parentheses. Two-sided p-values are in brackets. Under classical OLS, DistZ has p = 0.096 with SameAF only and p &lt; 0.001 with full controls. Under dyadic clustering, DistZ p-values are 0.712 and 0.357. DistZ_log is indistinguishable from zero under all four standard errors.</p>
+  <p class="notes">Notes: Outcomes are industry-standardized absolute gaps in raw disclosure counts. Units are industry firm-year standard deviations. All models include industry and year fixed effects and use 1,467,029 pair-years. \(\mathit{SameAF}\) reports four standard errors in parentheses. Pair minima and pair differences are the pair minimum and the pair absolute difference of the 14 controls listed in the \(\mathit{GI}\)-gap notes. Diffusion channels are \(\mathit{SameProvince}\), \(\mathit{SameCity}\), \(\mathit{SameOfficeZip4}\), \(\mathit{SameGroup}\), \(\mathit{SameBlockholder}\), \(\mathit{BoardInterlock}\), \(\mathit{BothInquired}\), and \(\mathit{SupplyChainLink}\). Under classical OLS, \(\mathit{AbsZ\_Y}\) is distinguishable from zero in both specifications, and \(\mathit{AbsZ\_X}\) with full controls has a 10% star. Under two-way clustering, panel two-way clustering, and dyadic clustering, none of these \(\mathit{SameAF}\) coefficients is distinguishable from zero at the 10% level.</p>
   </div>
-  <p>With full controls, same-auditor pairs have a raw-count distance 0.017 industry standard deviations larger than other pairs. That gap is about 1.2% of the DistZ mean of 1.407. Under dyadic clustering the standard error is 0.018170 and p = 0.357. The log-count distance remains close to zero in both specifications.</p>
+  <div class="keep">
+  <table class="reg">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="num">(1)</th>
+        <th class="num">(2)</th>
+        <th class="num">(3)</th>
+        <th class="num">(4)</th>
+      </tr>
+      <tr>
+        <th></th>
+        <th class="num">\(\mathit{AbsZ\_logX}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsZ\_logX}\)<br>Full controls</th>
+        <th class="num">\(\mathit{AbsZ\_logY}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{AbsZ\_logY}\)<br>Full controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>\(\mathit{SameAF}\)</td><td class="num">−0.006420</td><td class="num">−0.000705</td><td class="num">0.000013</td><td class="num">0.004787</td></tr>
+      <tr><td>Two-way cluster</td><td class="num se">(0.007800)</td><td class="num se">(0.007413)</td><td class="num se">(0.008414)</td><td class="num se">(0.008028)</td></tr>
+      <tr><td>Classical OLS</td><td class="num se">(0.002784)**</td><td class="num se">(0.002797)</td><td class="num se">(0.002649)</td><td class="num se">(0.002661)*</td></tr>
+      <tr><td>Panel two-way</td><td class="num se">(0.007274)</td><td class="num se">(0.006862)</td><td class="num se">(0.007960)</td><td class="num se">(0.007558)</td></tr>
+      <tr><td>Dyadic</td><td class="num se">(0.007888)</td><td class="num se">(0.007465)</td><td class="num se">(0.008785)</td><td class="num se">(0.008308)</td></tr>
+      <tr class="foot"><td>Observations</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td></tr>
+      <tr class="foot"><td>Industry FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Year FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair minima</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair differences</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Diffusion channels</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: Outcomes are industry-standardized absolute gaps after \(\log(1+\mathit{count})\). Units are industry firm-year standard deviations of the logged counts. All models include industry and year fixed effects and use 1,467,029 pair-years. \(\mathit{SameAF}\) reports four standard errors in parentheses. Pair minima, pair differences, and diffusion channels are defined as in the raw-count table. Under classical OLS, \(\mathit{AbsZ\_logX}\) with \(\mathit{SameAF}\) only has a 5% star, and \(\mathit{AbsZ\_logY}\) with full controls has a 10% star. Under two-way clustering, panel two-way clustering, and dyadic clustering, none of these \(\mathit{SameAF}\) coefficients is distinguishable from zero at the 10% level.</p>
+  </div>
+  <p>The raw substantive-count gap for same-auditor pairs is close to the gap for other pairs. The raw symbolic-count gap is larger for same-auditor pairs by 0.010 industry standard deviations with \(\mathit{SameAF}\) only, and by 0.017 with full controls. Those two symbolic-count estimates remain positive under dyadic clustering, with larger standard errors. The full-control \(\mathit{AbsZ\_Y}\) coefficient has dyadic standard error 0.012870 and p = 0.178. After the log transformation, the \(\mathit{SameAF}\) coefficients move closer to zero, except for the negative log-substantive estimate in the \(\mathit{SameAF}\)-only specification.</p>
+
+  <h3>Geometric distance</h3>
+  <p>The geometric-distance regressions use the same 1,467,029 pair-years and the same right-hand side. Each firm-year is a point in the plane of substantive and symbolic z-scores. The outcomes are:</p>
+  <div class="formula">\[
+  \mathit{DistZ}_{ijt}=\sqrt{\mathit{AbsZ\_X}_{ijt}^{2}+\mathit{AbsZ\_Y}_{ijt}^{2}}
+  \]</div>
+  <div class="formula">\[
+  \mathit{DistZ\_log}_{ijt}=\sqrt{\mathit{AbsZ\_logX}_{ijt}^{2}+\mathit{AbsZ\_logY}_{ijt}^{2}}
+  \]</div>
+  <p>The full-control specification is:</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\gamma'\mathit{PairMin}_{ijt}+\delta'\mathit{PairAbs}_{ijt}+\theta'\mathit{Channels}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
+  <p>\(Y_{ijt}\) is \(\mathit{DistZ}_{ijt}\) or \(\mathit{DistZ\_log}_{ijt}\). \(\mathit{PairMin}\), \(\mathit{PairAbs}\), and \(\mathit{Channels}\) are the same as in the \(\mathit{GI}\)-gap regressions. The \(\mathit{SameAF}\)-only specification is:</p>
+  <div class="formula">\[
+  Y_{ijt}=\beta\,\mathit{SameAF}_{ijt}+\mathit{Industry}_{ij}+\mathit{Year}_{t}+\varepsilon_{ijt}
+  \]</div>
+  <div class="keep">
+  <table class="reg">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="num">(1)</th>
+        <th class="num">(2)</th>
+        <th class="num">(3)</th>
+        <th class="num">(4)</th>
+      </tr>
+      <tr>
+        <th></th>
+        <th class="num">\(\mathit{DistZ}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{DistZ}\)<br>Full controls</th>
+        <th class="num">\(\mathit{DistZ\_log}\)<br>\(\mathit{SameAF}\) only</th>
+        <th class="num">\(\mathit{DistZ\_log}\)<br>Full controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>\(\mathit{SameAF}\)</td><td class="num">0.007479</td><td class="num">0.016752</td><td class="num">−0.004641</td><td class="num">0.003168</td></tr>
+      <tr><td>Two-way cluster</td><td class="num se">(0.018372)</td><td class="num se">(0.016544)</td><td class="num se">(0.010288)</td><td class="num se">(0.009776)</td></tr>
+      <tr><td>Classical OLS</td><td class="num se">(0.004494)*</td><td class="num se">(0.004406)***</td><td class="num se">(0.003434)</td><td class="num se">(0.003445)</td></tr>
+      <tr><td>Panel two-way</td><td class="num se">(0.017800)</td><td class="num se">(0.015967)</td><td class="num se">(0.009653)</td><td class="num se">(0.009116)</td></tr>
+      <tr><td>Dyadic</td><td class="num se">(0.020249)</td><td class="num se">(0.018170)</td><td class="num se">(0.010574)</td><td class="num se">(0.009974)</td></tr>
+      <tr class="foot"><td>Observations</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td><td class="num">1,467,029</td></tr>
+      <tr class="foot"><td>Industry FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Year FE</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair minima</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Pair differences</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+      <tr class="foot"><td>Diffusion channels</td><td class="num">No</td><td class="num">Yes</td><td class="num">No</td><td class="num">Yes</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">Notes: \(\mathit{DistZ}\) is the Euclidean distance in the raw-count z-score plane. \(\mathit{DistZ\_log}\) uses \(\log(1+\mathit{count})\) z-scores. Units are industry standard deviations of the underlying counts. All models include industry and year fixed effects and use 1,467,029 pair-years. \(\mathit{SameAF}\) reports four standard errors in parentheses. Pair minima and pair differences are the pair minimum and the pair absolute difference of the 14 controls listed in the \(\mathit{GI}\)-gap notes. Diffusion channels are \(\mathit{SameProvince}\), \(\mathit{SameCity}\), \(\mathit{SameOfficeZip4}\), \(\mathit{SameGroup}\), \(\mathit{SameBlockholder}\), \(\mathit{BoardInterlock}\), \(\mathit{BothInquired}\), and \(\mathit{SupplyChainLink}\). Under classical OLS, \(\mathit{DistZ}\) has a 10% star with \(\mathit{SameAF}\) only and a 1% star with full controls. Under dyadic clustering, \(\mathit{DistZ}\) is indistinguishable from zero in both specifications. \(\mathit{DistZ\_log}\) is indistinguishable from zero under all four standard errors.</p>
+  </div>
+  <p>With full controls, same-auditor pairs have a raw-count distance 0.017 industry standard deviations larger than other pairs. That gap is about 1.2% of the \(\mathit{DistZ}\) mean of 1.407. Under dyadic clustering the standard error is 0.018170 and p = 0.357. The log-count distance remains close to zero in both specifications.</p>
 
   <div class="keep">
   <h2>6. Checks and limitations</h2>
-  <p>The tables above already change one design feature at a time: controls, standard-error calculation, GI versus counts, raw counts versus logs, and separate count gaps versus geometric distance. The GI-gap association stays near zero in every one of those cuts. The raw symbolic-count and raw-distance associations are visible under classical OLS and weaker under two-way clustering, panel-corrected two-way clustering, and dyadic clustering.</p>
+  <p>The tables above already change one design feature at a time: controls, standard-error calculation, \(\mathit{GI}\) versus counts, raw counts versus logs, and separate count gaps versus geometric distance. The \(\mathit{GI}\)-gap association stays near zero in every one of those cuts. The raw symbolic-count and raw-distance associations are visible under classical OLS and weaker under two-way clustering, panel-corrected two-way clustering, and dyadic clustering.</p>
   <p>Same-auditor pairs come mainly from a few large domestic firms. A check that drops those firms, or that estimates the association year by year, has not been run. Those cuts are the next sample checks.</p>
   <ul>
     <li>2021 has no lag, so switch variables are empty in that year.</li>
     <li>Nineteen same-auditor pairs lack signing-auditor identifiers.</li>
-    <li>GI is missing for 1,594 firm-years with zero total disclosure; pairs that include those firm-years leave the regression sample.</li>
-    <li>SameIndepDir is measured in the channel file and omitted from the regressions because of its overlap with BoardInterlock.</li>
+    <li>\(\mathit{GI}\) is missing for 1,594 firm-years with zero total disclosure; pairs that include those firm-years leave the regression sample.</li>
+    <li>\(\mathit{SameIndepDir}\) is measured in the channel file and omitted from the regressions because of its overlap with \(\mathit{BoardInterlock}\).</li>
     <li>The 2024 domestic Top 10 list is carried forward from 2023.</li>
     <li>These estimates are associations on industry-year pairs. They do not identify a causal effect of sharing an audit firm.</li>
   </ul>
   </div>
+  <script src="katex/katex.min.js"></script>
+  <script src="katex/contrib/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+    document.documentElement.setAttribute("data-math-ready", "1");
+  </script>
 </body>
 </html>
